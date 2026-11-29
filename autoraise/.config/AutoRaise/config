@@ -1,0 +1,6 @@
+#AutoRaise config file
+pollMillis=50
+delay=1
+requireMouseStop=false
+disableKey=control
+verbose=false
