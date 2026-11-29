@@ -1,12 +1,19 @@
+-- Black and white (grayscale) theme with a transparent background, to match ghostty looks/black.
+-- Previous theme: tokyonight (transparent).
 return {
   {
-    "folke/tokyonight.nvim",
+    "slugbyte/lackluster.nvim",
+    lazy = false,
+    priority = 1000,
     opts = {
-      transparent = true, -- Enable this to make the background transparent
-      styles = {
-        sidebars = "transparent", -- Enable for file tree/NvimTree transparency
-        floats = "transparent", -- Enable for popups/floating windows transparency
+      tweak_background = {
+        normal = "none",
+        telescope = "none",
+        -- menus/popups stay solid; lackluster's README says transparent ones are hard to read
+        menu = "default",
+        popup = "default",
       },
     },
   },
+  { "LazyVim/LazyVim", opts = { colorscheme = "lackluster" } },
 }
