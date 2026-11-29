@@ -1,0 +1,16 @@
+#!/bin/bash
+
+# Rosé Pine Moon, matching the active SketchyBar theme.
+options=(
+	style=round
+	width=5.0
+	hidpi=on
+	active_color=0xffc4a7e7
+	# Transparent, not purple: AeroSpace hides other workspaces by parking their
+	# windows 1pt inside the bottom-right corner (macOS clamps them there — it
+	# refuses to move a window fully off-screen). A 5pt border on those parked
+	# windows painted a purple bar down the screen's bottom-right edge.
+	inactive_color=0x00000000
+)
+
+borders "${options[@]}"
