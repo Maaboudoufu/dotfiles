@@ -1,0 +1,44 @@
+# ticker — https://github.com/achannarasappa/ticker
+# Run `ticker`. Press Tab to cycle groups, q to quit.
+
+# ── Display ──────────────────────────────
+show-separator: true      # line between each row
+show-summary: false       # no portfolio header (no holdings yet)
+show-fundamentals: true   # open/high/low/prev close fill the middle
+show-tags: false          # hide exchange/market tags
+sort: user                # keep the order listed below
+interval: 10              # refresh every 10 seconds
+
+# ── Colors (black theme, matches sketchybar) ──
+colors:
+  text: "#e6e6e6"           # symbol + price
+  text-light: "#8c8c8c"     # company name
+  text-label: "#5a5a5a"     # labels
+  text-line: "#2a2a2a"      # separators
+  text-tag: "#e6e6e6"       # tag text
+  background-tag: "#3a3a3a" # tag background
+
+# ── Watchlist (Tab to switch) ────────────
+groups:
+  - name: All
+    watchlist:
+      - ^GSPC     # S&P 500
+      - QQQ       # Nasdaq-100
+      - QQQM      # Nasdaq-100 (lower fee)
+      - AAPL      # Apple
+      - NVDA      # Nvidia
+      - TSM       # TSMC
+      - TTWO      # Take-Two Interactive
+      - RTX       # RTX (Raytheon)
+      - LMT       # Lockheed Martin
+      - PLTR      # Palantir
+
+  - name: Index
+    watchlist: [^GSPC, QQQ, QQQM]
+
+  - name: Tech
+    watchlist: [AAPL, NVDA, TSM, TTWO]
+
+  - name: Defense
+    watchlist: [RTX, LMT, PLTR]
+    # Anduril is private: no public ticker
