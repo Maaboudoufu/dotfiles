@@ -2,32 +2,36 @@
 export PATH=/opt/homebrew/bin:$PATH
 source "$(dirname "$0")/collision.sh"
 
-# Move the music widget from q (left of notch) to e (right of notch) once
-# more than THRESHOLD workspace icons are actually visible — past that point
-# the growing space list starts to collide with music sitting right next to
-# the notch. Visibility is recomputed from aerospace directly (mirroring
-# script-windows.sh's own focused/has-windows/HIDE_EMPTY_SPACES criteria)
-# rather than read back from sketchybar's per-item drawing state, since both
-# this script and every space item react to the same aerospace_workspace_change
-# event with no ordering guarantee between them — reading sketchybar's state
-# here could see a space item's stale value from before its own handler runs.
-THRESHOLD=${1:-5}
-HIDE_EMPTY_SPACES=${2:-false}
-INFO_WIDTH=${3:-80}
-ARTWORK_HEIGHT=${4:-24}
+# Move the music widget from q (left of notch) to e (right of notch) when
+# the left-side items (spaces, separator, front_app) would reach into
+# music's text at q. Measured from real geometry rather than counting
+# workspaces: the old "more than N spaces" heuristic ignored front_app's own
+# width, so 5 spaces + a long app name still overlapped the title.
+# front_app is left-aligned, so its edge never depends on where music sits —
+# no flapping between q and e.
+INFO_WIDTH=${1:-80}
+ARTWORK_HEIGHT=${2:-24}
+NOTCH_WIDTH=${3:-200}
 
-FOCUSED=${FOCUSED_WORKSPACE:-$(aerospace list-workspaces --focused 2>/dev/null)}
-# One query for every occupied workspace, not one list-windows per workspace.
-occupied=$'\n'$(aerospace list-windows --all --format '%{workspace}' 2>/dev/null | sort -u)$'\n'
-visible=0
-for ws in $(aerospace list-workspaces --all 2>/dev/null); do
-	if [ "$ws" = "$FOCUSED" ] || [ "$HIDE_EMPTY_SPACES" != "true" ] || [[ $occupied == *$'\n'$ws$'\n'* ]]; then
-		visible=$((visible + 1))
-	fi
-done
+# ponytail: fixed delay so front_app/space items finish their own handlers for
+# the same event before we read their geometry; raise if it still races.
+sleep 0.3
+
+# Rightmost visible left-side item. front_app alone isn't enough: its script
+# hides the chip (origin -9999) once spaces reach the notch, which read as
+# "nothing there" and bounced music back onto the spaces, in a loop.
+read -r screen_w app_right < <(
+	{ sketchybar --query displays; for i in spaces separator front_app; do sketchybar --query $i; done; } | jq -rs '
+		[.[0][0].frame.w,
+		 ([.[1:][] | .bounding_rects[]? | select(.origin[0] >= 0) | .origin[0] + .size[0]] | max // 0)] | @tsv'
+)
+# `--query displays` can come back empty mid-reload; leave music where it is.
+[ -n "$screen_w" ] || exit 0
+# music's q footprint: artwork (~square, + its 8px padding_right) + text + 8px gap
+q_left=$(((${screen_w%.*} - NOTCH_WIDTH) / 2 - ARTWORK_HEIGHT - 8 - INFO_WIDTH - 8))
 
 pos=q
-[ "$visible" -gt "$THRESHOLD" ] && pos=e
+[ "${app_right%.*}" -gt "$q_left" ] && pos=e
 
 current=$(sketchybar --query music | jq -r '.geometry.position')
 [ "$current" = "$pos" ] && exit 0

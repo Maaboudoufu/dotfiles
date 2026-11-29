@@ -111,22 +111,24 @@ sketchybar \
 
 sendLog "Added media player (TITLE_MARGIN=$TITLE_MARGIN)" "vomit"
 
-# Reposition music to the right of the notch once the (aerospace-only)
-# workspace list grows past MUSIC_SWAP_THRESHOLD — see script-position.sh.
+# Reposition music to the right of the notch once front_app would overlap it
+# at q — see script-position.sh.
 # A dedicated invisible item, not `music` itself: `music`'s script is a
 # long-running media-control stream that gets killed and restarted on every
 # event it's subscribed to, so piling a workspace-change subscription onto it
 # would restart that stream on every workspace change.
 if [ "$WINDOW_MANAGER" = "aerospace" ]; then
-	SCRIPT_MUSIC_POSITION="export PATH=$PATH; $RELPATH/plugins/music/script-position.sh $MUSIC_SWAP_THRESHOLD $HIDE_EMPTY_SPACES $INFO_WIDTH $ARTWORK_HEIGHT"
+	SCRIPT_MUSIC_POSITION="export PATH=$PATH; $RELPATH/plugins/music/script-position.sh $INFO_WIDTH $ARTWORK_HEIGHT $NOTCH_WIDTH"
 	sketchybar --add item music_position_watcher center \
 		--set music_position_watcher drawing=off updates=on script="$SCRIPT_MUSIC_POSITION" \
-		--subscribe music_position_watcher aerospace_workspace_change
+		--subscribe music_position_watcher aerospace_workspace_change front_app_switched
 
 	# Run once now against the position=q baseline just set above, rather than
 	# waiting for the next aerospace_workspace_change event: on a reload that
-	# happens while already past MUSIC_SWAP_THRESHOLD, that event may not fire
+	# happens while front_app already overlaps, that event may not fire
 	# again for a while, leaving music stuck at q (colliding with the space
 	# list) until it does.
-	$RELPATH/plugins/music/script-position.sh "$MUSIC_SWAP_THRESHOLD" "$HIDE_EMPTY_SPACES" "$INFO_WIDTH" "$ARTWORK_HEIGHT"
+	# Backgrounded + delayed: mid-reload front_app has no label yet (measures
+	# too narrow) and `--query displays` can be empty.
+	(sleep 2; $RELPATH/plugins/music/script-position.sh "$INFO_WIDTH" "$ARTWORK_HEIGHT" "$NOTCH_WIDTH") &
 fi

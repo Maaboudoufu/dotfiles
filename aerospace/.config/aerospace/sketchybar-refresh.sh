@@ -48,19 +48,15 @@ if [ -n "$prev" ] && [ "$prev" != "$focused" ]; then
 fi
 wait
 
-# music_position_watcher (sketchy-items/music.sh) also only reacts to the
-# aerospace_workspace_change broadcast this hook stopped sending above, so
-# without this it never re-checks the visible workspace count against
-# MUSIC_SWAP_THRESHOLD after the initial reload -- music stays stuck at "q"
-# as the space list grows and collides with front_app. Called directly, same
-# as the space refresh above; cheap and idempotent (it no-ops if the side
-# hasn't changed), so it's fine on every focus change, not just threshold
-# crossings.
-bash "$MUSIC_POSITION_SCRIPT" 5 "$HIDE_EMPTY_SPACES"
-
 # The space list may have grown or shrunk: re-trim front_app so it stops left
 # of the notch (plugins/frontapp/script.sh).
 NAME=front_app bash "$HOME/.config/sketchybar/plugins/frontapp/script.sh"
+
+# music_position_watcher only reacts to the aerospace_workspace_change broadcast
+# this hook replaced, so re-check music's side here -- after front_app's re-trim,
+# since it measures front_app. Args: INFO_WIDTH ARTWORK_HEIGHT NOTCH_WIDTH
+# (must match sketchybar's config.sh / items/music.sh).
+bash "$MUSIC_POSITION_SCRIPT" 80 24 200
 
 # Last, so a run that dies midway (set -e) is retried on the next focus change.
 echo "$state" >"$STATE"

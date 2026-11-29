@@ -34,7 +34,6 @@ fi
 ## Fallback defaults if variables unset
 : "${NOTCH_WIDTH:=180}"                                      # <int>
 : "${MUSIC_INFO_WIDTH:=80}"                                  # <int>
-: "${MUSIC_SWAP_THRESHOLD:=5}"                                # <int>
 : "${GITHUB_TOKEN:="$HOME/.github_token"}"                   # <path> (see WIFI_UNREDACTOR re: ~)
 : "${WIFI_UNREDACTOR:="$HOME/Applications/wifi-unredactor.app"}" # <path>
 # $HOME, not ~: a tilde inside double quotes stays literal, so the -e test in
