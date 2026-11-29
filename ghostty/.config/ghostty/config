@@ -1,0 +1,60 @@
+# ~/.config/ghostty/config
+# Ghostty 1.3.1 · macOS 26 (Tahoe) · validated with `ghostty +validate-config`
+
+# --- Transparency / frosted glass ---
+# macos-glass-regular is macOS 26's native "liquid glass" material. The blur
+# only engages when background-opacity is below 1, so the opacity line (in looks/) is what
+# actually makes the frosted effect visible. Lower = more see-through
+# (min ~0.15); raise toward 1 if text ever gets hard to read.
+# (macos-glass-clear is the alternate, glassier/less-frosted material.)
+background-blur = macos-glass-regular
+# Correct blending so text stays crisp — not too thin or too heavy — on top of
+# a translucent background. Big readability win for the glass look.
+alpha-blending = linear-corrected
+
+# --- Window ---
+window-decoration = true
+macos-titlebar-style = transparent
+macos-window-buttons = hidden
+window-padding-x = 12
+# Top = sketchybar height (34) + 12, so quick-terminal text clears the bar.
+window-padding-y = 46,12
+window-padding-balance = true
+window-padding-color = extend
+window-save-state = always
+window-colorspace = display-p3
+
+# --- Font ---
+# Using Ghostty's built-in JetBrains Mono. Nerd Font icon glyphs are supplied
+# automatically by Ghostty's bundled "Symbols Nerd Font" — no install needed.
+# To switch fonts, install one and uncomment, e.g.:
+#   font-family = "JetBrainsMono Nerd Font"
+font-size = 14
+font-thicken = true
+# A touch of extra line height for a calmer, more readable layout.
+adjust-cell-height = 8%
+# Japanese glyphs: the auto CJK fallback here is BIZ UDGothic, which reads
+# poorly. Route kana/kanji/CJK-punct/fullwidth to Hiragino Sans (macOS's clean
+# system Japanese font) while leaving Latin/code on the built-in JetBrains Mono.
+# Alternatives (one-name swap): YuGothic, Hiragino Maru Gothic ProN, Klee.
+font-codepoint-map = U+3000-U+303F,U+3040-U+30FF,U+31F0-U+31FF,U+3400-U+4DBF,U+4E00-U+9FFF,U+FF00-U+FFEF=Hiragino Sans
+
+# --- Cursor ---
+cursor-style = bar
+cursor-style-blink = true
+
+# --- Look ---
+# Colors + opacity live in looks/. Swap the file name to switch:
+#   looks/black       transparent black (0.45)
+#   looks/catppuccin  catppuccin mocha glass (0.4)
+config-file = looks/black
+
+# --- App icon (macOS) ---
+macos-icon = glass
+
+# --- Misc ---
+scrollback-limit = 10000
+mouse-hide-while-typing = true
+copy-on-select = true
+keybind = global:cmd+enter=toggle_quick_terminal
+keybind = cmd+q=close_window

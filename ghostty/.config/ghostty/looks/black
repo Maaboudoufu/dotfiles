@@ -1,0 +1,6 @@
+# Transparent black: pure black base + neutral text over Catppuccin's ANSI colors.
+theme = Catppuccin Mocha
+background = 000000
+foreground = e6e6e6
+selection-background = 333333
+background-opacity = 0.45
