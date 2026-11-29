@@ -22,112 +22,112 @@
   "modules": [
     {
       "type": "custom",
-      "key": "{#36}󰋼{#} OS Info"
+      "key": "{#38;2;255;255;255}󰋼{#} OS Info"
     },
     {
       "type": "custom",
-      "key": "{#37}╭────────────────────────────────────────────────────────────────────╮{#}"
+      "key": "{#38;2;140;140;140}╭────────────────────────────────────────────────────────────────────╮{#}"
     },
     {
       "type": "os",
-      "key": "{#31}󰀵{#} OS       : ",
+      "key": "{#38;2;255;255;255}󰀵{#} OS       : ",
       "format": "{pretty-name} {arch}"
     },
     {
       "type": "kernel",
-      "key": "{#31}󰒓{#} Kernel   : ",
+      "key": "{#38;2;255;255;255}󰒓{#} Kernel   : ",
       "format": "{sysname} {release}"
     },
     {
       "type": "packages",
-      "key": "{#32}󰏖{#} Packages : ",
+      "key": "{#38;2;255;255;255}󰏖{#} Packages : ",
       "format": "{brew} (brew), {brew-cask} (brew-cask), {nix-default} (nix-default)"
     },
     {
       "type": "display",
-      "key": "{#32}󰍹{#} Display  : ",
+      "key": "{#38;2;255;255;255}󰍹{#} Display  : ",
       "format": "{width}x{height} @ {scale-factor}x in {inch}\", {refresh-rate} Hz [{type}]"
     },
     {
       // ponytail: wm module scans processes (~20ms); macOS WM is always Quartz, so read AeroSpace's plist instead (~5ms).
       "type": "command",
-      "key": "{#33}󰖲{#} WM       : ",
+      "key": "{#38;2;255;255;255}󰖲{#} WM       : ",
       "shell": "/bin/sh",
       "text": "/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' /Applications/AeroSpace.app/Contents/Info.plist",
       "format": "Quartz Compositor 1.600.0 (with AeroSpace {})"
     },
     {
       "type": "font",
-      "key": "{#33}󰛖{#} Font     : ",
+      "key": "{#38;2;255;255;255}󰛖{#} Font     : ",
       "format": "{combined}"
     },
     {
       "type": "terminal",
-      "key": "{#33}󰆍{#} Terminal : ",
+      "key": "{#38;2;255;255;255}󰆍{#} Terminal : ",
       "format": "{pretty-name} {version}"
     },
     {
       "type": "custom",
-      "key": "{#37}╰────────────────────────────────────────────────────────────────────╯{#}"
+      "key": "{#38;2;140;140;140}╰────────────────────────────────────────────────────────────────────╯{#}"
     },
     {
       "type": "title",
-      "key": "{#31}󰀄{#} : ",
-      "format": "{#31}{user-name}@{host-name}{#}"
+      "key": "{#38;2;255;255;255}󰀄{#} : ",
+      "format": "{#38;2;255;255;255}{user-name}@{host-name}{#}"
     },
     {
       "type": "custom",
-      "key": "{#37}╭────────────────────────────────────────────────────────────────────╮{#}"
+      "key": "{#38;2;140;140;140}╭────────────────────────────────────────────────────────────────────╮{#}"
     },
     {
       "type": "cpu",
-      "key": "{#34}󰻠{#} CPU      : ",
+      "key": "{#38;2;255;255;255}󰻠{#} CPU      : ",
       "format": "{name} ({cores-physical}-Core) @ {freq-max}"
     },
     {
       "type": "gpu",
-      "key": "{#34}󰢮{#} GPU      : ",
+      "key": "{#38;2;255;255;255}󰢮{#} GPU      : ",
       "format": "{name} ({core-count}-Core) @ {frequency} [{type}]"
     },
     {
       "type": "loadavg",
-      "key": "{#34}󰾆{#} Load     : ",
+      "key": "{#38;2;255;255;255}󰾆{#} Load     : ",
       "format": "{loadavg1} / {loadavg2} / {loadavg3}"
     },
     {
       "type": "shell",
-      "key": "{#35}󰞷{#} Shell    : ",
+      "key": "{#38;2;255;255;255}󰞷{#} Shell    : ",
       "format": "{pretty-name} {version}"
     },
     {
       "type": "memory",
-      "key": "{#35}󰍛{#} Memory   : ",
+      "key": "{#38;2;255;255;255}󰍛{#} Memory   : ",
       "format": "{used} / {total} ({percentage})"
     },
     {
       "type": "uptime",
-      "key": "{#31}󰅐{#} Uptime   : ",
+      "key": "{#38;2;255;255;255}󰅐{#} Uptime   : ",
       "format": "{formatted}"
     },
     {
       "type": "disk",
-      "key": "{#31}󰋊{#} Disk     : ",
+      "key": "{#38;2;255;255;255}󰋊{#} Disk     : ",
       "format": "{size-used} / {size-total} ({size-percentage}) - {filesystem}",
       "folders": "/"
     },
     {
       "type": "battery",
-      "key": "{#31}󰁹{#} Battery  : ",
+      "key": "{#38;2;255;255;255}󰁹{#} Battery  : ",
       "format": "{capacity}{?time-formatted} ({time-formatted} remaining){?} [{status}]"
     },
     {
       "type": "host",
-      "key": "{#31}󰇅{#} Machine  : ",
+      "key": "{#38;2;255;255;255}󰇅{#} Machine  : ",
       "format": "{name}"
     },
     {
       "type": "custom",
-      "key": "{#37}╰────────────────────────────────────────────────────────────────────╯{#}"
+      "key": "{#38;2;140;140;140}╰────────────────────────────────────────────────────────────────────╯{#}"
     },
     "break",
     {
