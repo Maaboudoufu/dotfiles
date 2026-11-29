@@ -12,7 +12,7 @@ source "$RELPATH/plugins/usage/lib.sh"
 # halves from one macmon sample — so there is nothing to do here in that mode.
 usage_in_system_mode && exit 0
 
-read -r five_hour weekly <<<"$(python3 "$RELPATH/plugins/usage/codex-rate-limits.py" 2>/dev/null || true)"
+read -r five_hour weekly <<<"$(usage_fetch codex python3 "$RELPATH/plugins/usage/codex-rate-limits.py" 2>/dev/null)"
 
 if [[ "$five_hour" =~ ^([0-9]+|-)$ && "$weekly" =~ ^([0-9]+|-)$ ]] \
     && [[ "$five_hour" != "-" || "$weekly" != "-" ]]; then

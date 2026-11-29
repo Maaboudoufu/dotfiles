@@ -36,6 +36,16 @@ MUSIC_SHRINK_DIR="${TMPDIR}sketchybar/music_shrink"
 # -- no longer doubles as scale storage, see the comment there.
 MUSIC_SHRINK_MARKER="${MUSIC_SHRINK_DIR}.first"
 
+# True when music's text, at e, actually reaches the leftmost of the given
+# (already drawn) items. Lets a consumer reveal itself first and hide music
+# only on a real overlap, instead of always.
+music_overlaps() {
+  { sketchybar --query music.title; for i in "$@"; do sketchybar --query "$i"; done; } 2>/dev/null | jq -se '
+    (.[0].bounding_rects | to_entries[0].value | .origin[0] + .size[0]) as $end
+    | [.[1:][] | select(.geometry.drawing == "on") | .bounding_rects[]? | .origin[0] | select(. >= 0)]
+    | (min // 1e9) < $end + 4' >/dev/null
+}
+
 # $1 consumer name (unique per caller); callers also still pass NOTCH_WIDTH
 # and BAR_HEIGHT for compatibility, unused now that hiding no longer needs
 # either to compute a shrink target

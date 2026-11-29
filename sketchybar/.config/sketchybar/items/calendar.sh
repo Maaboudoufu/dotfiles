@@ -9,7 +9,7 @@ SCRIPT_CALENDAR="export PATH=$PATH; $RELPATH/plugins/calendar/script.sh"
 calendar=(
   icon="$(LC_TIME=ja_JP.UTF-8 date '+%-m月%-d日(%a)')"
   label="$(date '+%H:%M:%S')"
-  icon.font="$FONT:Black:12.0"
+  icon.font="$FONT:Semibold:12.0"
   icon.padding_right=0
   label.width=65
   label.align=center

@@ -58,5 +58,26 @@ usage_replay() { # $@ = the cache keys that make up one mode's display
 	((${#args[@]})) && sketchybar "${args[@]}"
 }
 
+# Cached fetch for the AI quotas: usage_fetch <key> <command...>
+# Prints the last good result while it is under 4 min old (the items poll every
+# 5 min, so menu opens and mode flips never fetch), and for 5 min after a failed
+# fetch (the Claude endpoint answers 429 for ~250s; retrying only extends it).
+# A failure prints the last good result, never nothing while one exists.
+usage_fetch() {
+	local dir=${USAGE_MODE_FILE%/*} key=$1 out
+	shift
+	local good="$dir/fetch_${key}" backoff="$dir/fetch_${key}.backoff"
+	if [[ -n $(find "$good" -mtime -240s 2>/dev/null) || -n $(find "$backoff" -mtime -300s 2>/dev/null) ]]; then
+		cat "$good" 2>/dev/null
+	elif out=$("$@") && [[ -n $out ]]; then
+		printf '%s' "$out" >"$good"
+		rm -f "$backoff"
+		printf '%s' "$out"
+	else
+		: >"$backoff"
+		cat "$good" 2>/dev/null
+	fi
+}
+
 # One-color bar: usage text no longer shifts color with severity.
 usage_color() { USAGE_COLOR=$TEXT; }

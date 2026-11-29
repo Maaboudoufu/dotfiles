@@ -39,29 +39,9 @@ fi
 menu_set() {
 	sendLog "Toggle moremenu to $1" "debug"
 
-	# Kick off music's shrink/restore before touching the menu items
-	# themselves, not after: each item in the loop below is its own
-	# sketchybar IPC round-trip, so calling this afterward (as it used to)
-	# meant Spotify visibly lagged behind the rest of the menu by however
-	# long that loop took, on top of its own animation. Starting it first
-	# lets both move at once instead of one waiting on the other.
-	if [ $1 = "on" ]; then
-		music_shrink_for_notch more-menu "$NOTCH_WIDTH" "$BAR_HEIGHT"
-		# `drawing` is a boolean, not an animatable property: the reveal
-		# below pops the pill in at full size instantly no matter what
-		# --animate duration wraps it, while the shrink just kicked off is a
-		# genuine multi-frame animation — confirmed by watching drawing=on
-		# render at full size on the very first frame even under a
-		# deliberately long tanh 90. Without this head start the pill lands
-		# on top of music's still-full-size artwork/text for several frames
-		# until the shrink catches up. This is well under the shrink's own
-		# tanh 15 (see collision.sh) but is enough real time for it to have
-		# cleared the pill's footprint first. Only when music actually shrank —
-		# the marker exists iff it did — otherwise it's a dead 120ms on every open.
-		[ -f "$MUSIC_SHRINK_MARKER" ] && sleep 0.12
-	else
-		music_release_for_notch more-menu "$BAR_HEIGHT"
-	fi
+	# Music is hidden only if the opened menu really overlaps it (checked
+	# after the reveal below); closing always releases (a no-op if not hidden).
+	[ $1 = "off" ] && music_release_for_notch more-menu "$BAR_HEIGHT"
 
 	# One sketchybar invocation, not one per item: each iteration used to
 	# spawn its own sketchybar process plus an echo|sed pipeline just to
@@ -83,6 +63,8 @@ menu_set() {
 			--set $NAME icon="|" icon.font="$FONT:Bold:16.0" icon.y_offset=2 \
 			icon.padding_left=0 icon.padding_right=0 \
 			--trigger more-menu-update
+		music_overlaps "${menuitems[@]//__/ }" &&
+			music_shrink_for_notch more-menu "$NOTCH_WIDTH" "$BAR_HEIGHT"
 	else
 		sketchybar --animate tanh 15 "${set_args[@]}"
 		separator=(

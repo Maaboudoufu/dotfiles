@@ -66,5 +66,5 @@ claude_usage() {
   ' 2>/dev/null
 }
 
-read -r five_hour weekly <<<"$(claude_usage || true)"
+read -r five_hour weekly <<<"$(usage_fetch claude claude_usage)"
 set_usage_label "$five_hour" "$weekly"

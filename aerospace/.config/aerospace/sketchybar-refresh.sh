@@ -56,7 +56,7 @@ NAME=front_app bash "$HOME/.config/sketchybar/plugins/frontapp/script.sh"
 # this hook replaced, so re-check music's side here -- after front_app's re-trim,
 # since it measures front_app. Args: INFO_WIDTH ARTWORK_HEIGHT NOTCH_WIDTH
 # (must match sketchybar's config.sh / items/music.sh).
-bash "$MUSIC_POSITION_SCRIPT" 80 24 200
+bash "$MUSIC_POSITION_SCRIPT" 100 24 200
 
 # Last, so a run that dies midway (set -e) is retried on the next focus change.
 echo "$state" >"$STATE"

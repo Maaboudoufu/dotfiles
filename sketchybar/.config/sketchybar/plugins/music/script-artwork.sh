@@ -198,8 +198,7 @@ media-control stream --no-diff 2>/dev/null | grep --line-buffered 'data' | while
 
 		sketchybar --set $NAME drawing=on \
 			--set $NAME.title drawing=on \
-			--set $NAME.subtitle drawing=on \
-			--trigger activities_update
+			--set $NAME.subtitle drawing=on
 
 	else
 		### If media stopped being played / app playing media is closed; hide music player
@@ -208,8 +207,7 @@ media-control stream --no-diff 2>/dev/null | grep --line-buffered 'data' | while
 
 		sketchybar --set $NAME drawing=off \
 			--set $NAME.title drawing=off \
-			--set $NAME.subtitle drawing=off \
-			--trigger activities_update
+			--set $NAME.subtitle drawing=off
 
 		unset lastAppPID
 	fi

@@ -11,7 +11,6 @@ SCRIPT_MUSIC="export PATH=$PATH; $RELPATH/plugins/music/script-artwork.sh $ARTWO
 SCRIPT_CLICK_MUSIC_ARTWORK="export PATH=$PATH; media-control toggle-play-pause"
 SCRIPT_MUSIC_TITLE="export PATH=$PATH; $RELPATH/plugins/music/script-title.sh"
 SCRIPT_CLICK_MUSIC_TITLE="export PATH=$PATH; $menubarImportCmd -s \"Control Center,NowPlaying\""
-SCRIPT_CENTER_SEP="export PATH=$PATH; $RELPATH/plugins/music/script-separator.sh"
 
 ## Item properties
 # position=q on all three: matches the padding_left defaults below, which are
@@ -57,9 +56,9 @@ music_title=(
 	icon.drawing=off
 	label.align=right
 	label.width=$INFO_WIDTH
-	label.max_chars=13
+	label.max_chars=17
 	label.font="$FONT:Semibold:10.0"
-	scroll_texts=on
+	scroll_texts=off
 	padding_left=-$INFO_WIDTH
 	padding_right=0
 	y_offset=$(($BAR_HEIGHT / 2 - $TITLE_MARGIN))
@@ -75,39 +74,24 @@ music_subtitle=(
 	icon.drawing=off
 	label.align=right
 	label.width=$INFO_WIDTH
-	label.max_chars=14
+	label.max_chars=17
 	label.font="$FONT:Semibold:9.0"
-	scroll_texts=on
+	scroll_texts=off
 	padding_left=-$INFO_WIDTH
 	padding_right=0
 	y_offset=$((-($BAR_HEIGHT / 2) + $TITLE_MARGIN))
 )
 
-center_separator=(
-	icon="|"
-	script="$SCRIPT_CENTER_SEP"
-	icon.color=$SUBTLE
-	icon.font="$FONT:Bold:16.0"
-	icon.y_offset=2
-	label.drawing=off
-	icon.padding_left=0
-	icon.padding_right=0
-	update_freq=0
-	updates=on
-)
-
 ## Item addition
 sketchybar \
-	--add event activities_update \
-	--add item separator_center center \
-	--set separator_center "${center_separator[@]}" \
-	--subscribe separator_center activities_update \
 	--add item music q \
 	--set music "${music_artwork[@]}" \
 	--add item music.title q \
 	--set music.title "${music_title[@]}" \
 	--add item music.subtitle q \
-	--set music.subtitle "${music_subtitle[@]}"
+	--set music.subtitle "${music_subtitle[@]}" \
+	--subscribe music.title mouse.entered mouse.exited \
+	--subscribe music.subtitle mouse.entered mouse.exited
 
 sendLog "Added media player (TITLE_MARGIN=$TITLE_MARGIN)" "vomit"
 
@@ -128,7 +112,10 @@ if [ "$WINDOW_MANAGER" = "aerospace" ]; then
 	# happens while front_app already overlaps, that event may not fire
 	# again for a while, leaving music stuck at q (colliding with the space
 	# list) until it does.
-	# Backgrounded + delayed: mid-reload front_app has no label yet (measures
-	# too narrow) and `--query displays` can be empty.
-	(sleep 2; $RELPATH/plugins/music/script-position.sh "$INFO_WIDTH" "$ARTWORK_HEIGHT" "$NOTCH_WIDTH") &
+	# Backgrounded + delayed: mid-reload the space list hasn't settled, so
+	# front_app's own trim can hide it for good, and `--query displays` can be
+	# empty. Re-trim front_app first, then place music against it.
+	(sleep 2
+	 NAME=front_app $RELPATH/plugins/frontapp/script.sh
+	 $RELPATH/plugins/music/script-position.sh "$INFO_WIDTH" "$ARTWORK_HEIGHT" "$NOTCH_WIDTH") &
 fi
