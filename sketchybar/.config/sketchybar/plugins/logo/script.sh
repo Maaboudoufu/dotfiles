@@ -1,7 +1,7 @@
 #!/bin/bash
 export RELPATH=$(dirname $0)/../..
 shopt -s expand_aliases
-command -v 'ft-haptic' 2>/dev/null 1>&2 || alias ft-haptic="$RELPATH/ft-haptic"
+command -v 'ft-haptic' 2>/dev/null 1>&2 || alias ft-haptic="$RELPATH/bin/ft-haptic"
 
 case "$SENDER" in
 "mouse.clicked")

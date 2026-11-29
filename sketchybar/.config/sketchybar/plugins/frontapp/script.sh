@@ -1,8 +1,8 @@
 #!/bin/bash
 export RELPATH=$(dirname $0)/../..;
 export LC_ALL=en_US.UTF-8 # ${label%?} must drop a whole character, not a byte of 「メ」
-source $RELPATH/icon_map.sh
-source $RELPATH/log_handler.sh
+source $RELPATH/lib/icon_map.sh
+source $RELPATH/lib/log_handler.sh
 
 CACHE="${TMPDIR}sketchybar/front_app"
 
@@ -19,7 +19,8 @@ if [[ -z $NOTCH_LEFT ]]; then
 	[[ -n $W ]] && NOTCH_LEFT=$(( (W - 186) / 2 )) && echo "$NOTCH_LEFT" >"$NOTCH_CACHE"
 fi
 
-right_edge() { sketchybar --query $NAME | jq '[.bounding_rects[]? | .origin[0] + .size[0]] | max // 0 | floor'; }  # // 0: no rects while hidden
+# ${r:-0}: --query can come back empty mid-reload; without it (( > NOTCH_LEFT )) is a syntax error.
+right_edge() { local r; r=$(sketchybar --query $NAME 2>/dev/null | jq '[.bounding_rects[]? | .origin[0] + .size[0]] | max // 0 | floor' 2>/dev/null); echo "${r:-0}"; }
 
 ### Set Name and icon of frontapp to currently used app
 

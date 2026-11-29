@@ -6,9 +6,9 @@ HIDE_EMPTY_SPACES=${2:-false}
 
 # Set RELPATH for accessing other scripts
 export RELPATH=$(dirname $0)/../../..
-source $RELPATH/set_colors.sh
+source $RELPATH/lib/set_colors.sh
 shopt -s expand_aliases
-command -v 'ft-haptic' 2>/dev/null 1>&2 || alias ft-haptic="$RELPATH/ft-haptic"
+command -v 'ft-haptic' 2>/dev/null 1>&2 || alias ft-haptic="$RELPATH/bin/ft-haptic"
 
 # Debug: Always log when script is called -> will be introduced later
 # echo "$(date): Script called with SENDER='$SENDER' NAME='$NAME' WORKSPACE_ID='$WORKSPACE_ID'" >> /tmp/aerospace-script-debug.log

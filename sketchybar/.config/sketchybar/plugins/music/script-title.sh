@@ -1,6 +1,6 @@
 #!/bin/bash
 export RELPATH=$(dirname $0)/../..
-source $RELPATH/log_handler.sh
+source $RELPATH/lib/log_handler.sh
 
 setscroll() {
   STATE="$(sketchybar --query "music.title" | sed 's/\\n//g; s/\\\$//g; s/\\ //g' | jq -r '.geometry.scroll_texts')"

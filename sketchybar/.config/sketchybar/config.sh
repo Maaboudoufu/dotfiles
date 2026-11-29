@@ -8,3 +8,7 @@ HIDE_EMPTY_SPACES=true
 # which left the "q"/"e" (left-of-notch/right-of-notch) items sitting right at
 # the notch's edge instead of clear of it. Match sketchybar's own default.
 NOTCH_WIDTH=200
+
+# Look: comment both lines out to go back to the built-in rosepine-moon.
+COLOR_SCHEME="black"
+THEME_FILE_PATH="${BASH_SOURCE[0]%/*}/themes/black.sh"

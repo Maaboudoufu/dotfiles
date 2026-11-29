@@ -1,7 +1,7 @@
 #!/bin/bash
 export RELPATH=$(dirname $0)/../..
-source $RELPATH/set_colors.sh
-source $RELPATH/log_handler.sh
+source $RELPATH/lib/set_colors.sh
+source $RELPATH/lib/log_handler.sh
 
 ## Information querying
 batt="$(pmset -g batt)"
@@ -20,38 +20,26 @@ update() {
 	DRAWING=on
 	COLOR=$TEXT
 
-	# Configure icon + color depending on charge level
+	# Icon depends on charge level; color is always $TEXT (one-color bar)
 	case ${PERCENTAGE} in
 	9[0-9] | 100)
 		ICON=􀛨
-		COLOR=$SELECT
 		;;
 	[6-8][0-9])
 		ICON=􀺸
-		COLOR=$GLOW
 		;;
 	[3-5][0-9])
 		ICON=􀺶
-		COLOR=$NOTICE
 		;;
 	[1-2][0-9])
 		ICON=􀛩
-		COLOR=$WARN
 		;;
 	*)
 		ICON=􀛪
-		COLOR=$CRITICAL
 		;;
 	esac
 
-	if [[ $ACCONNECTED != "" ]]; then
-		ICON=􀢋
-		if [[ $NOTCHARGING != "" ]]; then
-			COLOR=$SUBTLE
-		else
-			COLOR=$ACTIVE
-		fi
-	fi
+	[[ $ACCONNECTED != "" ]] && ICON=􀢋
 
 	sketchybar --set $NAME icon="$ICON" \
 		icon.color=$COLOR \

@@ -1,9 +1,9 @@
 #!/bin/bash
 export RELPATH=$(dirname $0)/../..
-source $RELPATH/log_handler.sh
+source $RELPATH/lib/log_handler.sh
 source $RELPATH/plugins/music/collision.sh
 shopt -s expand_aliases
-command -v 'ft-haptic' 2>/dev/null 1>&2 || alias ft-haptic="$RELPATH/ft-haptic"
+command -v 'ft-haptic' 2>/dev/null 1>&2 || alias ft-haptic="$RELPATH/bin/ft-haptic"
 
 # A fast second click (e.g. a plain click immediately followed by an
 # alt-click) can start a second instance of this script while the first is

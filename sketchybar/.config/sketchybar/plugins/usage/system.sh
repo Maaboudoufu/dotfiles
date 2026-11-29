@@ -10,7 +10,7 @@
 ##
 
 RELPATH="$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)"
-source "$RELPATH/set_colors.sh"
+source "$RELPATH/lib/set_colors.sh"
 source "$RELPATH/plugins/usage/lib.sh"
 
 FONT="${1:-SF Pro}"

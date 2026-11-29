@@ -2,8 +2,8 @@
 export RELPATH=$(dirname $0)/../..
 shopt -s expand_aliases
 
-command -v 'ft-haptic' 2>/dev/null 1>&2 || alias ft-haptic="$RELPATH/ft-haptic"
-command -v 'menubar' 2>/dev/null 1>&2 || alias menubar="$RELPATH/menubar"
+command -v 'ft-haptic' 2>/dev/null 1>&2 || alias ft-haptic="$RELPATH/bin/ft-haptic"
+command -v 'menubar' 2>/dev/null 1>&2 || alias menubar="$RELPATH/bin/menubar"
 
 ### Trigger menu bar item depending on menu index
 

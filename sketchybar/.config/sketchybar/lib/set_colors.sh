@@ -9,10 +9,10 @@ if [[ -n "$SKETCHYBAR_CONFIG" && -f "$SKETCHYBAR_CONFIG" ]]; then
 	# External override path (useful for Nix)
 	# shellcheck disable=SC1090
 	source "$SKETCHYBAR_CONFIG"
-elif [[ -f "$__COLORS_DIR/config.sh" ]]; then
+elif [[ -f "$__COLORS_DIR/../config.sh" ]]; then
 	# Local config file in repository
 	# shellcheck disable=SC1091
-	source "$__COLORS_DIR/config.sh"
+	source "$__COLORS_DIR/../config.sh"
 fi
 
 # Defaults

@@ -4,7 +4,7 @@
 # intentionally preserved. It now displays Claude Code subscription usage.
 
 RELPATH="$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)"
-source "$RELPATH/set_colors.sh"
+source "$RELPATH/lib/set_colors.sh"
 source "$RELPATH/plugins/usage/lib.sh"
 
 MASCOT_SIZE="${1:-22}"

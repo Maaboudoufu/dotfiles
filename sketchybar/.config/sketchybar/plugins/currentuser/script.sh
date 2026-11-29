@@ -5,7 +5,7 @@
 
 SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 RELPATH="$(CDPATH= cd -- "$SCRIPT_DIR/../.." && pwd)"
-source "$RELPATH/set_colors.sh"
+source "$RELPATH/lib/set_colors.sh"
 source "$RELPATH/plugins/usage/lib.sh"
 
 # This slot doubles as the CPU readout, but moremenu.pkgs's script renders both

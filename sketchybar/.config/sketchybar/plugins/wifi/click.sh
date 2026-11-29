@@ -2,10 +2,10 @@
 export RELPATH=$(dirname $0)/../..
 shopt -s expand_aliases
 
-command -v 'menubar' 2>/dev/null 1>&2 || alias menubar="$RELPATH/menubar"
+command -v 'menubar' 2>/dev/null 1>&2 || alias menubar="$RELPATH/bin/menubar"
 
 WIFI_PORT=$(networksetup -listallhardwareports | awk '/Hardware Port: Wi-Fi/{getline; print $2}')
-WIFI=$(ipconfig getsummary $WIFI_PORT | awk -F': ' '/ SSID : / {print $2}')
+WIFI=$([[ -n $WIFI_PORT ]] && ipconfig getsummary "$WIFI_PORT" | awk -F': ' '/ SSID : / {print $2}')
 
 ### Depending on click type, show wifi popup or deactivate wifi 
 

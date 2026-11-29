@@ -1,7 +1,7 @@
 #!/bin/bash
 export PATH=/opt/homebrew/bin/:$PATH
 export RELPATH=$(dirname $0)/../..
-#source $RELPATH/log_handler.sh
+#source $RELPATH/lib/log_handler.sh
 
 MUSICSTATE="$(sketchybar --query music | sed 's/\\n//g; s/\\\$//g; s/\\ //g' | jq -r '.geometry.drawing')"
 

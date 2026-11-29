@@ -1,7 +1,7 @@
 #!/bin/bash
 export PATH=/opt/homebrew/bin/:$PATH
 export RELPATH=$(dirname $0)/../..
-source $RELPATH/log_handler.sh
+source $RELPATH/lib/log_handler.sh
 
 # sketchybar injects $NAME (the item's own name, "music") whenever it spawns
 # an item's script; a manual restart for debugging -- not through sketchybar
@@ -56,7 +56,7 @@ BAR_HEIGHT="$2"
 # --no-diff: in diff mode an absent artworkData means "unchanged", so switching
 # from a source with artwork (Spotify) to one without (YouTube in a browser)
 # left the old cover next to the new title. Full payloads make absent mean absent.
-media-control stream --no-diff | grep --line-buffered 'data' | while IFS= read -r line; do
+media-control stream --no-diff 2>/dev/null | grep --line-buffered 'data' | while IFS= read -r line; do
 	### List & store childs to prevent multiple background process remaining
 	# Introduced because of a present bug, were the stream process detaches from the parent process causing stray processes
 

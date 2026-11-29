@@ -1,8 +1,8 @@
 #!/bin/bash
 export RELPATH=$(dirname $0)/../..
-source $RELPATH/log_handler.sh
+source $RELPATH/lib/log_handler.sh
 shopt -s expand_aliases
-command -v 'menubar' 2>/dev/null 1>&2 || alias menubar="$RELPATH/menubar"
+command -v 'menubar' 2>/dev/null 1>&2 || alias menubar="$RELPATH/bin/menubar"
 
 ## Main logic
 menubar -s "$NAME"

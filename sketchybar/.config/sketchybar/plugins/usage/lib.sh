@@ -58,16 +58,5 @@ usage_replay() { # $@ = the cache keys that make up one mode's display
 	((${#args[@]})) && sketchybar "${args[@]}"
 }
 
-# $1 = 0-100 -> sets $USAGE_COLOR. Shared so a quota at 80% and a CPU at 80%
-# read as the same severity instead of drifting apart in three copies.
-usage_color() {
-	if (($1 >= 90)); then
-		USAGE_COLOR=$CRITICAL
-	elif (($1 >= 70)); then
-		USAGE_COLOR=$WARN
-	elif (($1 >= 50)); then
-		USAGE_COLOR=$NOTICE
-	else
-		USAGE_COLOR=$TEXT
-	fi
-}
+# One-color bar: usage text no longer shifts color with severity.
+usage_color() { USAGE_COLOR=$TEXT; }

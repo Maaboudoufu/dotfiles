@@ -1,6 +1,6 @@
 #!/bin/bash
 export RELPATH=$(dirname $0)/../..
-source $RELPATH/set_colors.sh
+source $RELPATH/lib/set_colors.sh
 
 # Bash does not expand aliases in non-interactive shells without this, and
 # `command -v` does not see them either — so the app-bundle fallback below was
@@ -46,14 +46,13 @@ getname() {
 
 	else # Fallback to old system : before macos 15.5
 		WIFI_PORT=$(networksetup -listallhardwareports | awk '/Hardware Port: Wi-Fi/{getline; print $2}')
-		WIFI="$(ipconfig getsummary $WIFI_PORT | awk -F': ' '/ SSID : / {print $2}')"
-		#$(system_profiler SPAirPortDataType | awk '/Current Network/ {getline;$1=$1; gsub(":",""); print;exit}')
-		#$(ipconfig getsummary $WIFI_PORT | awk -F': ' '/ SSID : / {print $2}')
+		WIFI="$([[ -n $WIFI_PORT ]] && ipconfig getsummary "$WIFI_PORT" | awk -F': ' '/ SSID : / {print $2}')"
 	fi
 
 	# sed, not grep|awk: the DHCP sname field is unquoted, so $3 stopped at the
 	# first space and "Jason's iPhone" came through as "Jason's".
-	HOTSPOT=$(ipconfig getsummary $WIFI_PORT | sed -n 's/.*sname = //p')
+	# Guard: no Wi-Fi interface (wired, or unredactor failed) made ipconfig print its usage to the err log.
+	HOTSPOT=$([[ -n $WIFI_PORT ]] && ipconfig getsummary "$WIFI_PORT" | sed -n 's/.*sname = //p')
 	IP_ADDRESS=$(scutil --nwi | grep address | sed 's/.*://' | tr -d ' ' | head -1)
 	# Apple's captive-portal probe rather than ipinfo.io: it is the endpoint
 	# macOS itself already polls for this exact question, returns a ~70 byte

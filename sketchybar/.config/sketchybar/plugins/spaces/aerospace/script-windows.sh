@@ -1,6 +1,6 @@
 #!/bin/bash
 export RELPATH=$(dirname $0)/../..
-source "$RELPATH/../icon_map.sh"
+source "$RELPATH/../lib/icon_map.sh"
 
 ##
 # Aerospace workspace windows indicator

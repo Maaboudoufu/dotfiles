@@ -52,10 +52,10 @@ if [ -z "$WINDOW_MANAGER" ] && command -v aerospace >/dev/null; then
 fi
 
 ## Helpers sourcing
-source "$RELPATH/log_handler.sh"
-source "$RELPATH/set_colors.sh"
-source "$RELPATH/icon_map.sh"
-source "$RELPATH/add_separator.sh"
+source "$RELPATH/lib/log_handler.sh"
+source "$RELPATH/lib/set_colors.sh"
+source "$RELPATH/lib/icon_map.sh"
+source "$RELPATH/lib/add_separator.sh"
 
 # --- Bar & Default Properties ---
 sendLog "=== Loading sketchybar config... ===" "info"
@@ -72,7 +72,7 @@ if [ "$OS_MAJOR" -gt 15 ]; then
 fi
 
 command -v 'menubar' 2>/dev/null 1>&2 || sendWarn "Binary \`menubar\` not in \$PATH, using bundled version" "debug"
-menubarImportCmd=$(if command -v 'menubar' 2>/dev/null 1>&2; then command -v 'menubar'; else echo "$RELPATH/menubar"; fi)
+menubarImportCmd=$(if command -v 'menubar' 2>/dev/null 1>&2; then command -v 'menubar'; else echo "$RELPATH/bin/menubar"; fi)
 
 FONT="SF Pro"
 OUTER_PADDINGS=5
@@ -162,24 +162,24 @@ sketchybar --default "${defaults[@]}"
 
 sendLog "Starting sourcing of Items..." "vomit"
 
-source "$RELPATH/sketchy-items/logo.sh"
-source "$RELPATH/sketchy-items/spaces.sh"
-source "$RELPATH/sketchy-items/frontapp.sh"
-source "$RELPATH/sketchy-items/menus.sh"
-source "$RELPATH/sketchy-items/calendar.sh"
+source "$RELPATH/items/logo.sh"
+source "$RELPATH/items/spaces.sh"
+source "$RELPATH/items/frontapp.sh"
+source "$RELPATH/items/menus.sh"
+source "$RELPATH/items/calendar.sh"
 # Parked for later: re-enable these two and the volume_controls bracket below.
-#source "$RELPATH/sketchy-items/mic.sh"
-#source "$RELPATH/sketchy-items/volume.sh"
-source "$RELPATH/sketchy-items/battery.sh"
-source "$RELPATH/sketchy-items/wifi.sh"
-source "$RELPATH/sketchy-items/display.sh"
-source "$RELPATH/sketchy-items/more-menu.sh"
-source "$RELPATH/sketchy-items/packages.sh"
-source "$RELPATH/sketchy-items/currentuser.sh"
-source "$RELPATH/sketchy-items/notifications.sh"
-source "$RELPATH/sketchy-items/controls.sh"
+#source "$RELPATH/items/mic.sh"
+#source "$RELPATH/items/volume.sh"
+source "$RELPATH/items/battery.sh"
+source "$RELPATH/items/wifi.sh"
+source "$RELPATH/items/display.sh"
+source "$RELPATH/items/more-menu.sh"
+source "$RELPATH/items/packages.sh"
+source "$RELPATH/items/currentuser.sh"
+source "$RELPATH/items/notifications.sh"
+source "$RELPATH/items/controls.sh"
 
-source "$RELPATH/sketchy-items/music.sh"
+source "$RELPATH/items/music.sh"
 
 sendLog "Finished sourcing of Items" "vomit"
 

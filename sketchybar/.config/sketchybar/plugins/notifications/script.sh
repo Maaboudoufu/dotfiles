@@ -1,6 +1,6 @@
 #!/bin/bash
 export RELPATH=$(dirname $0)/../..;
-source $RELPATH/set_colors.sh
+source $RELPATH/lib/set_colors.sh
 
 GITHUB_TOKEN=$1 # (~/.github_token)
 

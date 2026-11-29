@@ -3,7 +3,7 @@ export RELPATH=$(dirname $0)/../..;
 shopt -s expand_aliases
 WIDTH=100
 
-command -v 'menubar' 2>/dev/null 1>&2 || alias menubar="$RELPATH/menubar"
+command -v 'menubar' 2>/dev/null 1>&2 || alias menubar="$RELPATH/bin/menubar"
 
 detail_on() {
   sketchybar --animate tanh 30 --set volume slider.width=$WIDTH
