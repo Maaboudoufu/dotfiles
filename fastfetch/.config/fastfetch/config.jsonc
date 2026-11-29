@@ -1,0 +1,138 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    // Ghost art lifted from `ghostty +boo`. $1 = icon frame, $2 = ghost.
+    "type": "file",
+    "source": "~/.config/fastfetch/ghostty.ascii",
+    "color": {
+      "1": "blue",
+      "2": "white"
+    },
+    "padding": {
+      "top": 1,
+      "right": 3
+    }
+  },
+  "display": {
+    "separator": "",
+    "color": {
+      "keys": "white"
+    }
+  },
+  "modules": [
+    {
+      "type": "custom",
+      "key": "{#36}󰋼{#} OS Info"
+    },
+    {
+      "type": "custom",
+      "key": "{#37}╭────────────────────────────────────────────────────────────────────╮{#}"
+    },
+    {
+      "type": "os",
+      "key": "{#31}󰀵{#} OS       : ",
+      "format": "{pretty-name} {arch}"
+    },
+    {
+      "type": "kernel",
+      "key": "{#31}󰒓{#} Kernel   : ",
+      "format": "{sysname} {release}"
+    },
+    {
+      "type": "packages",
+      "key": "{#32}󰏖{#} Packages : ",
+      "format": "{brew} (brew), {brew-cask} (brew-cask), {nix-default} (nix-default)"
+    },
+    {
+      "type": "display",
+      "key": "{#32}󰍹{#} Display  : ",
+      "format": "{width}x{height} @ {scale-factor}x in {inch}\", {refresh-rate} Hz [{type}]"
+    },
+    {
+      // ponytail: wm module scans processes (~20ms); macOS WM is always Quartz, so read AeroSpace's plist instead (~5ms).
+      "type": "command",
+      "key": "{#33}󰖲{#} WM       : ",
+      "shell": "/bin/sh",
+      "text": "/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' /Applications/AeroSpace.app/Contents/Info.plist",
+      "format": "Quartz Compositor 1.600.0 (with AeroSpace {})"
+    },
+    {
+      "type": "font",
+      "key": "{#33}󰛖{#} Font     : ",
+      "format": "{combined}"
+    },
+    {
+      "type": "terminal",
+      "key": "{#33}󰆍{#} Terminal : ",
+      "format": "{pretty-name} {version}"
+    },
+    {
+      "type": "custom",
+      "key": "{#37}╰────────────────────────────────────────────────────────────────────╯{#}"
+    },
+    {
+      "type": "title",
+      "key": "{#31}󰀄{#} : ",
+      "format": "{#31}{user-name}@{host-name}{#}"
+    },
+    {
+      "type": "custom",
+      "key": "{#37}╭────────────────────────────────────────────────────────────────────╮{#}"
+    },
+    {
+      "type": "cpu",
+      "key": "{#34}󰻠{#} CPU      : ",
+      "format": "{name} ({cores-physical}-Core) @ {freq-max}"
+    },
+    {
+      "type": "gpu",
+      "key": "{#34}󰢮{#} GPU      : ",
+      "format": "{name} ({core-count}-Core) @ {frequency} [{type}]"
+    },
+    {
+      "type": "loadavg",
+      "key": "{#34}󰾆{#} Load     : ",
+      "format": "{loadavg1} / {loadavg2} / {loadavg3}"
+    },
+    {
+      "type": "shell",
+      "key": "{#35}󰞷{#} Shell    : ",
+      "format": "{pretty-name} {version}"
+    },
+    {
+      "type": "memory",
+      "key": "{#35}󰍛{#} Memory   : ",
+      "format": "{used} / {total} ({percentage})"
+    },
+    {
+      "type": "uptime",
+      "key": "{#31}󰅐{#} Uptime   : ",
+      "format": "{formatted}"
+    },
+    {
+      "type": "disk",
+      "key": "{#31}󰋊{#} Disk     : ",
+      "format": "{size-used} / {size-total} ({size-percentage}) - {filesystem}",
+      "folders": "/"
+    },
+    {
+      "type": "battery",
+      "key": "{#31}󰁹{#} Battery  : ",
+      "format": "{capacity}{?time-formatted} ({time-formatted} remaining){?} [{status}]"
+    },
+    {
+      "type": "host",
+      "key": "{#31}󰇅{#} Machine  : ",
+      "format": "{name}"
+    },
+    {
+      "type": "custom",
+      "key": "{#37}╰────────────────────────────────────────────────────────────────────╯{#}"
+    },
+    "break",
+    {
+      "type": "colors",
+      "symbol": "circle"
+    }
+  ]
+}
