@@ -1,0 +1,223 @@
+# ============================================================================
+#  AeroSpace config — Hyprland default keybinds, mac-style
+#  Location: ~/.config/aerospace/aerospace.toml
+#
+#  Main modifier:  Option (⌥)  ==  Hyprland's $mainMod (SUPER)
+#    AeroSpace token is `alt`. Chosen over ⌘ so that copy/paste, ⌘Q,
+#    screenshots (⌘⇧3-5) and ⌘1-9 keep working — ⌘ would be hijacked globally.
+#
+#  App defaults (edit to taste):
+#    terminal      = Terminal.app   (Hyprland $terminal)
+#    file manager  = Finder         (Hyprland $fileManager)
+#    app launcher  = Raycast        (Hyprland $menu; Spotlight is ⌘Space)
+#
+#  Not ported — no macOS/AeroSpace equivalent:
+#    · SUPER + mouse move/resize windows -> ⌥⇧hjkl to move, ⌥⇧R for resize mode
+#    · SUPER + scroll to cycle workspaces -> ⌥Tab (workspace back-and-forth)
+#    · Media / brightness XF86 keys       -> macOS handles these natively
+#    · follow_mouse = 1 (focus follows mouse) -> AeroSpace can't; see README
+#    · dwindle auto-split spiral -> approximated by dwindle-new-window.sh
+#      (AeroSpace has no native dynamic/BSP layout); ⌥/ toggles split orientation
+# ============================================================================
+
+# Config schema version — v2 silences the migration warning.
+config-version = 2
+
+# v2 no longer infers workspaces from your bindings, so declare the ones these
+# keybinds use: 1-10 plus the 'S' scratchpad. (Fallback if omitted: [])
+persistent-workspaces = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'S']
+
+# Start AeroSpace at login (it's your WM, like the Hyprland compositor).
+start-at-login = true
+
+# Normalizations (AeroSpace defaults — keep the window tree tidy).
+# Keep these enabled: the dwindle helper uses `join-with`, which creates the
+# alternating nested containers and lets normalization collapse them cleanly
+# again when a window closes.
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+
+# Layout defaults.
+accordion-padding = 30
+default-root-container-layout = 'tiles'
+default-root-container-orientation = 'auto'
+
+# Keep the pointer stationary when focus, workspace, or monitor changes. This
+# prevents SketchyBar workspace-number clicks from moving it to screen center.
+# First command = smart gaps (Hyprland's smart_gaps): AeroSpace has no native
+# per-window-count gap condition (maintainer declined, see
+# https://github.com/nikitabobko/AeroSpace/discussions/1009), so smart-gaps.sh
+# rewrites the outer gap in this file and reloads whenever the focused
+# workspace's window count crosses the 1-vs-many line.
+# Second command refreshes sketchybar's spaces widget (window icons, hide-if-
+# empty, focus highlight) — fires on every workspace switch AND on window
+# open/close in the current workspace, since both change window focus.
+# (The sketchybar-config README's suggested `exec-on-workspace-change` key
+# doesn't exist in this AeroSpace version — confirmed absent from
+# `aerospace config --all-keys` and from Contents/Resources/default-config.toml,
+# and empirically never fired. on-focus-changed is the real, working hook.)
+# smart-gaps.sh runs from inside sketchybar-refresh.sh, behind its unchanged-state
+# early exit, so hovering between windows (AutoRaise) spawns one script, not two.
+on-focus-changed = ['exec-and-forget bash ~/.config/aerospace/sketchybar-refresh.sh']
+
+# AeroSpace normally inserts every new window as another child of the focused
+# row/column. Three windows therefore become three equal columns. Hyprland's
+# `dwindle` instead splits the focused leaf, producing:
+#
+#   h_tiles                 h_tiles
+#   ├── window 1            ├── window 1
+#   ├── window 2     ->     └── v_tiles
+#   └── window 3                ├── window 2
+#                               └── window 3
+#
+# Approximate that BSP insertion for the third and later tiled windows. The
+# helper targets the detected window by ID, skips floating windows/dialogs,
+# and leaves two-window workspaces as a normal 50/50 split. Keep processing
+# later callbacks so app-specific window rules can still be added below.
+# Floating exceptions checked first — dialogs/panels/PiP must not enter the
+# tiling tree or dwindle-new-window.sh will join-with/tile them like a real window.
+on-window-detected = [
+    { if = { app-id = 'com.apple.systempreferences' }, run = 'layout floating' },
+    { if = { window-title-regex-substring = '^(Open|Save|Save As)' }, run = 'layout floating' },
+    { if = { window-title-regex-substring = 'Picture in Picture' }, run = 'layout floating' },
+    { check-further-callbacks = true, run = 'exec-and-forget bash ~/.config/aerospace/dwindle-new-window.sh' },
+]
+
+# Don't auto-reveal apps hidden with macOS ⌘H.
+automatically-unhide-macos-hidden-apps = false
+
+# --- Hyprland-feel / snappiness --------------------------------------------
+# macOS (not AeroSpace) animates window moves, so tiles drift instead of snap.
+# Fixed system-wide with `defaults write` (reversible — see below):
+#   defaults write -g NSAutomaticWindowAnimationsEnabled -bool false  # instant snap
+#   defaults write -g NSWindowShouldDragOnGesture        -bool true   # Ctrl+Cmd-drag to move
+#   (undo: `defaults delete -g <key>`; log out/in to fully apply)
+#
+# Focused-window border via JankyBorders — not started here. It runs as its
+# own `brew services` launchd agent, reading ~/.config/borders/bordersrc.
+# Starting it again from AeroSpace would just fight that service over args.
+
+[key-mapping]
+preset = 'qwerty'
+
+# Gaps — Hyprland's actual defaults: gaps_in = 5 is per window edge, so adjacent
+# windows sit 2×5 = 10 apart; gaps_out = 20 is window ↔ screen edge. Tweak to taste.
+#
+# left/right/bottom are driven by smart-gaps.sh: OUTER_SINGLE with a single
+# window, OUTER_FULL once a second window appears. The values below are the
+# single-window state.
+#
+# top is per-monitor (AeroSpace native feature, not smart-gaps.sh): the
+# built-in display's notch already reserves enough space to clear the
+# sketchybar bar (34px + 5px margin = 39pt) under 18pt, but external monitors
+# (docked, no notch) don't get that extra buffer, so windows tile right under
+# the bar. Matched on "built-in" (substring match against monitor name) so it
+# covers whichever Mac display is attached; every other monitor — any
+# external display, present or future — falls through to the 45pt default,
+# so a newly connected monitor doesn't need a new entry here.
+[gaps]
+inner.horizontal = 10
+inner.vertical   = 10
+outer.left = 8
+outer.right = 8
+outer.top = [{ monitor."built-in" = 18 }, 45]
+outer.bottom = 8
+
+# Dual monitor: pin workspaces to screens so ⌥1-5 always land on the external
+# display and ⌥6-0 on the laptop — no more hunting for which screen a number
+# is on. External is matched as "any monitor whose name isn't built-in" (case-
+# insensitive regex), so any dock monitor works without a new entry. Undocked,
+# unmatched workspaces fall back to the only monitor left. Swap the ranges to
+# taste.
+[workspace-to-monitor-force-assignment]
+'1' = '^(?!built-in)'
+'2' = '^(?!built-in)'
+'3' = '^(?!built-in)'
+'4' = '^(?!built-in)'
+'5' = '^(?!built-in)'
+'6' = 'built-in'
+'7' = 'built-in'
+'8' = 'built-in'
+'9' = 'built-in'
+'10' = 'built-in'
+'S' = 'built-in'
+
+# ============================================================================
+#  MAIN MODE  —  ⌥ (Option) acts as "SUPER"
+# ============================================================================
+[mode.main.binding]
+
+# --- Apps & window actions  (⌥ = Super) ------------------------------------
+alt-q = 'close --quit-if-last-window'           # ⌥Q  -> close/quit window (mac-style, like ⌘Q)
+alt-m = 'reload-config'                          # SUPER+M  -> exit (no mac analog; reloads config)
+alt-e = 'exec-and-forget open -a Finder'         # SUPER+E  -> $fileManager
+alt-v = 'layout floating tiling'                 # SUPER+V  -> togglefloating
+alt-r = 'exec-and-forget open -a Raycast'        # SUPER+R  -> $menu (swap for Alfred/etc.)
+alt-p = 'layout tiles accordion'                 # SUPER+P  -> pseudo (no analog; toggles tiles/accordion)
+alt-slash = 'layout tiles horizontal vertical'   # SUPER+J  -> togglesplit (moved off J; J is vim-focus)
+
+# --- Move focus, vim hjkl  (Hyprland: SUPER + arrows -> movefocus) ----------
+# Arrow keys left free on purpose so ⌥←/⌥→ word-navigation still works in text.
+# Like movefocus: crosses monitor edges and stops at the outermost one (no wrap).
+alt-h = 'focus --boundaries all-monitors-outer-frame --boundaries-action stop left'
+alt-j = 'focus --boundaries all-monitors-outer-frame --boundaries-action stop down'
+alt-k = 'focus --boundaries all-monitors-outer-frame --boundaries-action stop up'
+alt-l = 'focus --boundaries all-monitors-outer-frame --boundaries-action stop right'
+
+# --- Move window, vim hjkl  (extra: Hyprland default only moved via mouse) --
+# Crosses monitor edges too, like dragging a window between screens in Hyprland.
+alt-shift-h = 'move --boundaries all-monitors-outer-frame --boundaries-action stop left'
+alt-shift-j = 'move --boundaries all-monitors-outer-frame --boundaries-action stop down'
+alt-shift-k = 'move --boundaries all-monitors-outer-frame --boundaries-action stop up'
+alt-shift-l = 'move --boundaries all-monitors-outer-frame --boundaries-action stop right'
+
+# --- Switch workspaces  (Hyprland: SUPER + [0-9] -> workspace) --------------
+alt-1 = 'workspace 1'
+alt-2 = 'workspace 2'
+alt-3 = 'workspace 3'
+alt-4 = 'workspace 4'
+alt-5 = 'workspace 5'
+alt-6 = 'workspace 6'
+alt-7 = 'workspace 7'
+alt-8 = 'workspace 8'
+alt-9 = 'workspace 9'
+alt-0 = 'workspace 10'                           # SUPER+0 -> workspace 10
+
+# --- Move window to workspace & follow it  (Hyprland: SUPER+SHIFT+[0-9]) ----
+alt-shift-1 = 'move-node-to-workspace --focus-follows-window 1'
+alt-shift-2 = 'move-node-to-workspace --focus-follows-window 2'
+alt-shift-3 = 'move-node-to-workspace --focus-follows-window 3'
+alt-shift-4 = 'move-node-to-workspace --focus-follows-window 4'
+alt-shift-5 = 'move-node-to-workspace --focus-follows-window 5'
+alt-shift-6 = 'move-node-to-workspace --focus-follows-window 6'
+alt-shift-7 = 'move-node-to-workspace --focus-follows-window 7'
+alt-shift-8 = 'move-node-to-workspace --focus-follows-window 8'
+alt-shift-9 = 'move-node-to-workspace --focus-follows-window 9'
+alt-shift-0 = 'move-node-to-workspace --focus-follows-window 10'
+
+# --- Scratchpad-ish "special" workspace  (Hyprland: SUPER+S / SUPER+SHIFT+S)-
+# AeroSpace has no scratchpad; approximated with a dedicated 'S' workspace.
+alt-s       = 'workspace --auto-back-and-forth S'                # toggle to/from it
+alt-shift-s = 'move-node-to-workspace --focus-follows-window S'  # send window there
+
+# --- Extras that fill gaps Hyprland handled with mouse/scroll ---------------
+alt-tab       = 'workspace-back-and-forth'                       # ~ SUPER+scroll (cycle)
+alt-shift-tab = 'move-node-to-monitor --focus-follows-window --wrap-around next'  # send window to other display (workspaces are pinned, see force-assignment)
+alt-shift-r   = 'mode resize'                                    # enter resize mode (was SUPER+RMB drag)
+
+# Off by default in Hyprland too — uncomment if you want a fullscreen toggle:
+# alt-f = 'fullscreen'
+
+# ============================================================================
+#  RESIZE MODE  —  replaces Hyprland's SUPER + right-mouse-drag resize
+#  Enter with ⌥⇧R, resize with hjkl, leave with Esc or Enter.
+# ============================================================================
+[mode.resize.binding]
+h = 'resize width -50'
+l = 'resize width +50'
+k = 'resize height -50'
+j = 'resize height +50'
+minus = 'resize smart -50'
+equal = 'resize smart +50'
+enter = 'mode main'
+esc   = 'mode main'
