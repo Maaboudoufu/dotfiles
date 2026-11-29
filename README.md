@@ -7,8 +7,8 @@ Each folder is a package that mirrors `$HOME`.
 
 ```sh
 brew install stow
-git clone https://github.com/Maaboudoufu/dotfiles ~/dotfiles
-cd ~/dotfiles
+git clone https://github.com/Maaboudoufu/dotfiles ~/.dotfiles
+cd ~/.dotfiles
 stow -t ~ */        # everything
 stow -t ~ ghostty   # or one package
 ```
