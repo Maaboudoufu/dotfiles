@@ -3,10 +3,10 @@
   "logo": {
     // Ghost art lifted from `ghostty +boo`. $1 = icon frame, $2 = ghost.
     "type": "file",
-    "source": "~/.config/fastfetch/ghostty.ascii",
+    "source": "~/.config/fastfetch/logo/ghostty.ascii",
     "color": {
-      "1": "blue",
-      "2": "white"
+      "1": "38;2;140;140;140",
+      "2": "38;2;255;255;255"
     },
     "padding": {
       "top": 1,

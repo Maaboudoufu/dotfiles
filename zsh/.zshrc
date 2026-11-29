@@ -16,7 +16,7 @@ run_fastfetch() {
   _ff_fresh=1
   # Animate the ghost (ghosttime frames) until the next command, if nothing scrolled.
   if (( ${#${(f)out}} + 2 < LINES )); then
-    node ~/.config/fastfetch/ghostty-anim.js &!
+    node ~/.config/fastfetch/logo/anim.js &!
     _ghost_pid=$!
   fi
 }
