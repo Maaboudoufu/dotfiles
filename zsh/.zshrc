@@ -73,19 +73,36 @@ _fastfetch_startup() {
 
 add-zsh-hook precmd _fastfetch_startup
 
-# Pure prompt (installed via brew: pure)
-fpath+=("/opt/homebrew/share/zsh/site-functions")
+# History
+HISTFILE=~/.zsh_history
+HISTSIZE=50000
+SAVEHIST=50000
+setopt share_history hist_ignore_all_dups hist_ignore_space
+
+# Completion
+autoload -Uz compinit && compinit
+
+# Plugin dir: brew (macOS) or distro packages (Arch: /usr/share/zsh/plugins)
+if [[ -d /opt/homebrew/share ]]; then
+  _zplug=/opt/homebrew/share
+  fpath+=("/opt/homebrew/share/zsh/site-functions")
+else
+  _zplug=/usr/share/zsh/plugins
+fi
+
+# Pure prompt (brew: pure / AUR: zsh-pure-prompt)
 autoload -U promptinit; promptinit
-prompt pure
+prompt pure 2>/dev/null
 
 # Auto suggestions
-source "/opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+source "$_zplug/zsh-autosuggestions/zsh-autosuggestions.zsh"
 
 # Syntax highlighting - keep this LAST
-source "/opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+source "$_zplug/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+unset _zplug
 
 # bun completions
-[ -s "/Users/apple/.bun/_bun" ] && source "/Users/apple/.bun/_bun"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 # bun
 export BUN_INSTALL="$HOME/.bun"
