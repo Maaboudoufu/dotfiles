@@ -1,7 +1,10 @@
 .DS_Store
-.claude/
+/.claude/
 *.bak
 *.bak-*
 .tmp_debug
 # secrets
 opencode/.config/opencode/service.json
+.env
+*.pem
+*.key
