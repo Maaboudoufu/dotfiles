@@ -42,7 +42,7 @@ _ghost_resume() {
 }
 preexec_functions+=(_ghost_pause)
 precmd_functions+=(_ghost_resume)
-zshexit() { _ghost_stop }
+zshexit_functions+=(_ghost_stop)
 
 clear() {
   command clear
