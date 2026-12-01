@@ -4,19 +4,25 @@ export PATH="$HOME/.local/bin:$PATH"
 
 unalias clear 2>/dev/null
 
+# Machine-specific overrides (untracked), e.g. FF_LOGO=nixos
+[[ -r ~/.zshrc.local ]] && source ~/.zshrc.local
+# fastfetch logo: ghostty | nixos (files in ~/.config/fastfetch/logo/)
+: ${FF_LOGO:=ghostty}
+
 run_fastfetch() {
   _ghost_stop
   local out
-  if (( COLUMNS < 120 )); then
-    out=$(fastfetch --pipe false --logo-position top)
-  else
-    out=$(fastfetch --pipe false)
-  fi
+  local logo=~/.config/fastfetch/logo/$FF_LOGO
+  local -a args=(--pipe false)
+  # .raw = pre-colored frame (nixos), .ascii = $1/$2 template colored by config.jsonc (ghostty)
+  if [[ -r $logo.raw ]]; then args+=(--logo-type file-raw --logo $logo.raw); else args+=(--logo $logo.ascii); fi
+  (( COLUMNS < 120 )) && args+=(--logo-position top)
+  out=$(fastfetch $args)
   print -r -- "$out"
   _ff_fresh=1
-  # Animate the ghost (ghosttime frames) until the next command, if nothing scrolled.
+  # Animate the logo until the next command, if nothing scrolled.
   if (( ${#${(f)out}} + 2 < LINES )); then
-    node ~/.config/fastfetch/logo/anim.js &!
+    node ~/.config/fastfetch/logo/anim.js $FF_LOGO &!
     _ghost_pid=$!
   fi
 }

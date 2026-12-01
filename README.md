@@ -34,6 +34,16 @@ config-file = looks/black       # transparent black
 config-file = looks/catppuccin  # catppuccin mocha glass
 ```
 
+## fastfetch logo
+
+Animated ghostty ghost by default. For a spinning NixOS logo on one machine:
+
+```sh
+echo 'FF_LOGO=nixos' >> ~/.zshrc.local   # untracked, per-machine
+```
+
+Regenerate the NixOS frames with `node fastfetch/.config/fastfetch/logo/nixos-gen.js`.
+
 ## not tracked
 
 `opencode/.config/opencode/service.json` holds a password and is gitignored.

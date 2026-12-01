@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Plays the ghosttime frames over fastfetch's logo (rows 2.., col 1) at 30ms/frame, like ghosttime.
+// Plays <name>.json frames (default: ghostty, the ghosttime frames) over fastfetch's logo (rows 2.., col 1) at 30ms/frame, like ghosttime.
 // Runs in the background; the shell kills it on the next command (see ~/.zshrc).
 const fs = require("fs");
-const frames = JSON.parse(fs.readFileSync(__dirname + "/frames.json", "utf8"));
+const frames = JSON.parse(fs.readFileSync(`${__dirname}/${process.argv[2] || "ghostty"}.json`, "utf8"));
 const TOP = 2, MS = 30, N = frames.length, ppid = process.ppid, start = Date.now();
 
 // Precompute one buffer per frame holding only the rows that differ from the previous frame.
