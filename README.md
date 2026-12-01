@@ -22,7 +22,7 @@ Move any existing config out of the way first, or stow will refuse to overwrite 
 ## packages
 
 - **macOS**: `aerospace`, `autoraise`, `borders`, `cmux`, `ghostty`, `sketchybar`, `spotify-player`, `ticker`
-- **Arch / Hyprland**: `hypr`, `kitty`, `wofi`, `eww`, `gtk-3.0`, `gtk-4.0`, `gtk2`, `qt6ct`, `xsettingsd`, `nwg-displays`, `nwg-look`, `htop`, `autostart`, `bash`
+- **Arch / Hyprland**: `hypr`, `kitty`, `wofi`, `qt6ct`, `xsettingsd`, `nwg-look`, `htop`, `autostart`, `bash`
 - **Shared**: `btop`, `fastfetch`, `git`, `nvim`, `opencode`, `zsh`
 
 ## ghostty looks
