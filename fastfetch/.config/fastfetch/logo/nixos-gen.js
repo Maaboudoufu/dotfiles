@@ -13,7 +13,8 @@ const N = Math.round(4 * Math.PI / (0.04 * 30 / 50));
 const RAMP = [...".,-~:;=!*#$@"];
 const K1 = 37, K2 = 5.5, SX = 0.07, SY = 0.14; // logo_height 36 -> K1 = 37
 const LIGHT = [0.4082, 0.8165, -0.4082];
-const COLOR = c => `\x1b[1;${c}m`; // fetch keeps the logo's own ANSI colors (nixos: 34 blue, 36 cyan)
+const BW = { 34: 97, 36: 37 }; // black & white: blue -> bright white, cyan -> grey
+const COLOR = c => `\x1b[1;${BW[c] ?? 97}m`;
 
 // --- logo: same fastfetch call fetch makes, split into cells with their colors ---
 // Like load_logo_ff_colored: cut at the first cursor move, keep the trailing "\e[m" line as an empty row
