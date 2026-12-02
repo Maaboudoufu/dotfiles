@@ -58,7 +58,15 @@ default-root-container-orientation = 'auto'
 # and empirically never fired. on-focus-changed is the real, working hook.)
 # smart-gaps.sh runs from inside sketchybar-refresh.sh, behind its unchanged-state
 # early exit, so hovering between windows (AutoRaise) spawns one script, not two.
-on-focus-changed = ['exec-and-forget bash ~/.config/aerospace/sketchybar-refresh.sh']
+on-focus-changed = [
+    'exec-and-forget bash ~/.config/aerospace/sketchybar-refresh.sh',
+    'exec-and-forget bash ~/.config/aerospace/workspace-memory.sh save',
+]
+
+# Workspace memory: windows return to their workspace after an AeroSpace
+# restart or reboot (see workspace-memory.sh). Saved on every focus change
+# above; restored at startup and per window in on-window-detected below.
+after-startup-command = ['exec-and-forget bash ~/.config/aerospace/workspace-memory.sh restore']
 
 # AeroSpace normally inserts every new window as another child of the focused
 # row/column. Three windows therefore become three equal columns. Hyprland's
@@ -80,7 +88,8 @@ on-window-detected = [
     { if = { app-id = 'com.apple.systempreferences' }, run = 'layout floating' },
     { if = { window-title-regex-substring = '^(Open|Save|Save As)' }, run = 'layout floating' },
     { if = { window-title-regex-substring = 'Picture in Picture' }, run = 'layout floating' },
-    { check-further-callbacks = true, run = 'exec-and-forget bash ~/.config/aerospace/dwindle-new-window.sh' },
+    # Restore first, then dwindle, in one shell so dwindle sees the final workspace.
+    { check-further-callbacks = true, run = 'exec-and-forget bash ~/.config/aerospace/workspace-memory.sh restore "$AEROSPACE_WINDOW_ID"; bash ~/.config/aerospace/dwindle-new-window.sh' },
 ]
 
 # Don't auto-reveal apps hidden with macOS ⌘H.
