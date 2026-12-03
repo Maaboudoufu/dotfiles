@@ -38,12 +38,14 @@
   },
   "tools": {
     "webfetch": false,
+    "websearch": false,
     "searxng_web_url_read": false
   },
   "plugins": [
     "@dietrichgebert/ponytail@latest"
   ],
   "instructions": [
-    "~/.config/opencode/skills/caveman/SKILL.md"
+    "~/.config/opencode/skills/caveman/SKILL.md",
+    "~/.claude/plugins/marketplaces/i-have-adhd/skills/i-have-adhd/SKILL.md"
   ]
 }
