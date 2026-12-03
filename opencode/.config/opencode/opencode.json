@@ -29,6 +29,17 @@
       }
     }
   },
+  "mcp": {
+    "searxng": {
+      "type": "local",
+      "command": ["npx", "-y", "mcp-searxng"],
+      "environment": { "SEARXNG_URL": "http://10.0.20.2:8888" }
+    }
+  },
+  "tools": {
+    "webfetch": false,
+    "searxng_web_url_read": false
+  },
   "plugins": [
     "@dietrichgebert/ponytail@latest"
   ],
