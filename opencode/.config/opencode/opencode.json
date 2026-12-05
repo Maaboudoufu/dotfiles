@@ -25,6 +25,11 @@
         "AtomicChat/Inkling-2-Mini-Uncensored:Q4_K": {
           "name": "Inkling 2 Mini",
           "limit": { "context": 262144, "output": 32768 }
+        },
+        "OpenUncensored/Qwen4-35B-A3B-Uncensored:Q4_K_M": {
+          "name": "Qwen4 35B-A3B Q4",
+          "attachment": true,
+          "limit": { "context": 262144, "output": 32768 }
         }
       }
     }
