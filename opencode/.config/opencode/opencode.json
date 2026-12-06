@@ -29,7 +29,12 @@
         "OpenUncensored/Qwen4-35B-A3B-Uncensored:Q4_K_M": {
           "name": "Qwen4 35B-A3B Q4",
           "attachment": true,
-          "limit": { "context": 262144, "output": 32768 }
+          "limit": { "context": 262144, "output": 32768 },
+          "variants": [
+            { "id": "low", "settings": { "reasoningEffort": "low" } },
+            { "id": "xhigh", "settings": { "reasoningEffort": "xhigh" } },
+            { "id": "off", "settings": { "reasoningEffort": "off" } }
+          ]
         },
         "OpenUncensored/Qwen4-35B-A3B-Uncensored-NoThink:Q4_K_M": {
           "name": "Qwen4 35B-A3B Q4 (no think)",
