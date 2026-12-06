@@ -30,6 +30,11 @@
           "name": "Qwen4 35B-A3B Q4",
           "attachment": true,
           "limit": { "context": 262144, "output": 32768 }
+        },
+        "OpenUncensored/Qwen4-35B-A3B-Uncensored:Q4_K_M-nothink": {
+          "name": "Qwen4 35B-A3B Q4 (no think)",
+          "attachment": true,
+          "limit": { "context": 262144, "output": 32768 }
         }
       }
     }
