@@ -44,6 +44,15 @@ echo 'FF_LOGO=nixos' >> ~/.zshrc.local   # untracked, per-machine
 
 Regenerate the NixOS frames with `node fastfetch/.config/fastfetch/logo/nixos-gen.js`.
 
+## opencode offline fallback
+
+When web search fails, opencode falls back to Kiwix ZIM archives in `~/zim` (rules in `opencode/.config/opencode/offline.md`). One-time setup per machine:
+
+```sh
+uv tool install openzim-mcp
+mkdir -p ~/zim   # put .zim files from library.kiwix.org here
+```
+
 ## not tracked
 
 `opencode/.config/opencode/service.json` holds a password and is gitignored.

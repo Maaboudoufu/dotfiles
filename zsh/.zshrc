@@ -34,6 +34,9 @@ _ghost_pause() { _ff_fresh=; [[ -n $_ghost_pid ]] && kill -STOP $_ghost_pid 2>/d
 # After the command: resume if the screen hasn't scrolled (cursor + 3-line prompt still fits), else stop.
 _ghost_resume() {
   [[ -n $_ghost_pid ]] || return
+  # Just drawn by clear/startup: nothing scrolled, and the terminal is still busy
+  # rendering fastfetch, so a cursor query here would time out and leak into the prompt.
+  (( _ff_fresh )) && return
   local pos
   print -n '\e[6n' > /dev/tty
   read -rs -t 0.2 -d R pos < /dev/tty

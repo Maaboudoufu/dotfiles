@@ -51,6 +51,11 @@
     ]
   },
   "enableWorkflows": true,
+  "statusLine": {
+    "type": "command",
+    "command": "'/home/mapo/.local/share/ghostex/hooks/agent-statusline.sh'",
+    "padding": 0
+  },
   "enabledPlugins": {
     "swift-lsp@claude-plugins-official": true,
     "ponytail@ponytail": true,
@@ -133,10 +138,5 @@
   },
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
-  "theme": "dark",
-  "statusLine": {
-    "type": "command",
-    "command": "'/home/mapo/.local/share/ghostex/hooks/agent-statusline.sh'",
-    "padding": 0
-  }
+  "theme": "dark"
 }
