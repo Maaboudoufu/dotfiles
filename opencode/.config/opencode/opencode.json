@@ -92,6 +92,11 @@
     "kiwix": {
       "type": "local",
       "command": ["{env:HOME}/.local/bin/openzim-mcp", "{env:HOME}/zim"]
+    },
+    "tavily": {
+      "type": "remote",
+      "url": "https://mcp.tavily.com/mcp/",
+      "headers": { "Authorization": "Bearer {file:~/.tavily_api_key}" }
     }
   },
   "tools": {
