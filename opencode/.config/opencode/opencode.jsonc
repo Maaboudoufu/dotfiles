@@ -26,7 +26,15 @@
   // ── Web access and MCP ────────────────────────────────────────────────
   // Built-in websearch and webfetch are on alongside searxng and tavily.
   "permissions": [
-    { "action": "searxng_web_url_read", "resource": "*", "effect": "deny" }
+    { "action": "searxng_web_url_read", "resource": "*", "effect": "deny" },
+    // Guardrails, not a sandbox: shell commands can still get around some of these.
+    { "action": "external_directory", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "rm *", "effect": "ask" },
+    { "action": "shell", "resource": "git push *", "effect": "ask" },
+    { "action": "shell", "resource": "sudo *", "effect": "deny" },
+    { "action": "read", "resource": "~/.tavily_api_key", "effect": "deny" },
+    { "action": "read", "resource": "~/.agentmemory/*", "effect": "deny" },
+    { "action": "read", "resource": "~/.ssh/*", "effect": "deny" }
   ],
   "mcp": {
     "servers": {
