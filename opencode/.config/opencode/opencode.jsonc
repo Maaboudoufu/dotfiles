@@ -24,8 +24,7 @@
   ],
 
   // ── Web access and MCP ────────────────────────────────────────────────
-  // Built-in web tools are off; searxng and tavily replace them.
-  "websearch": false,
+  // Built-in websearch is on alongside searxng and tavily. Page reads go through tavily.
   "permissions": [
     { "action": "webfetch", "resource": "*", "effect": "deny" },
     { "action": "searxng_web_url_read", "resource": "*", "effect": "deny" }
