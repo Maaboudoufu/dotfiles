@@ -24,9 +24,8 @@
   ],
 
   // ── Web access and MCP ────────────────────────────────────────────────
-  // Built-in websearch is on alongside searxng and tavily. Page reads go through tavily.
+  // Built-in websearch and webfetch are on alongside searxng and tavily.
   "permissions": [
-    { "action": "webfetch", "resource": "*", "effect": "deny" },
     { "action": "searxng_web_url_read", "resource": "*", "effect": "deny" }
   ],
   "mcp": {
