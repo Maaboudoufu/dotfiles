@@ -126,6 +126,27 @@
       "format": "{name}"
     },
     {
+      "type": "localip",
+      "key": "{#38;2;255;255;255}󰩟{#} Local IP : ",
+      "namePrefix": "en",
+      "defaultRouteOnly": false,
+      "showIpv4": true,
+      "showIpv6": false,
+      "showPrefixLen": false,
+      "format": "{ipv4} ({ifname})"
+    },
+    // VPN tunnels are utun* on macOS; the line is hidden when no VPN is connected.
+    {
+      "type": "localip",
+      "key": "{#38;2;255;255;255}󰖂{#} VPN IP   : ",
+      "namePrefix": "utun",
+      "defaultRouteOnly": false,
+      "showIpv4": true,
+      "showIpv6": false,
+      "showPrefixLen": false,
+      "format": "{ipv4} ({ifname})"
+    },
+    {
       "type": "custom",
       "key": "{#38;2;140;140;140}╰────────────────────────────────────────────────────────────────────╯{#}"
     },
