@@ -30,7 +30,14 @@
     },
     {
       "type": "os",
+      "condition": { "system": "macOS" },
       "key": "{#38;2;255;255;255}󰀵{#} OS       : ",
+      "format": "{pretty-name} {arch}"
+    },
+    {
+      "type": "os",
+      "condition": { "system": "Linux" },
+      "key": "{#38;2;255;255;255}󰌽{#} OS       : ",
       "format": "{pretty-name} {arch}"
     },
     {
@@ -40,8 +47,15 @@
     },
     {
       "type": "packages",
+      "condition": { "system": "macOS" },
       "key": "{#38;2;255;255;255}󰏖{#} Packages : ",
       "format": "{brew} (brew), {brew-cask} (brew-cask), {nix-default} (nix-default)"
+    },
+    {
+      // No format: lists only the package managers in use (nix, pacman, flatpak...).
+      "type": "packages",
+      "condition": { "system": "Linux" },
+      "key": "{#38;2;255;255;255}󰏖{#} Packages : "
     },
     {
       "type": "display",
@@ -51,10 +65,17 @@
     {
       // ponytail: wm module scans processes (~20ms); macOS WM is always Quartz, so read AeroSpace's plist instead (~5ms).
       "type": "command",
+      "condition": { "system": "macOS" },
       "key": "{#38;2;255;255;255}󰖲{#} WM       : ",
       "shell": "/bin/sh",
       "text": "/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' /Applications/AeroSpace.app/Contents/Info.plist",
       "format": "Quartz Compositor 1.600.0 (with AeroSpace {})"
+    },
+    {
+      "type": "wm",
+      "condition": { "system": "Linux" },
+      "key": "{#38;2;255;255;255}󰖲{#} WM       : ",
+      "format": "{pretty-name}{?version} {version}{?}{?protocol-name} ({protocol-name}){?}"
     },
     {
       "type": "font",
@@ -87,12 +108,13 @@
     {
       "type": "gpu",
       "key": "{#38;2;255;255;255}󰢮{#} GPU      : ",
-      "format": "{name} ({core-count}-Core) @ {frequency} [{type}]"
+      "temp": true,
+      "format": "{name}{?core-count} ({core-count}-Core){?}{?frequency} @ {frequency}{?} [{type}]{?temperature} {temperature}{?}"
     },
     {
-      "type": "loadavg",
-      "key": "{#38;2;255;255;255}󰾆{#} Load     : ",
-      "format": "{loadavg1} / {loadavg2} / {loadavg3}"
+      "type": "cpuusage",
+      "key": "{#38;2;255;255;255}󰾆{#} CPU Use  : ",
+      "format": "{avg} avg / {max} busiest core"
     },
     {
       "type": "shell",
@@ -128,9 +150,18 @@
     {
       // localip can't label the VPN on one line, so list en* (local) and utun* (VPN) IPv4s here.
       "type": "command",
+      "condition": { "system": "macOS" },
       "key": "{#38;2;255;255;255}󰩟{#} IP       : ",
       "shell": "/bin/sh",
       "text": "ifconfig | awk '/^[a-z]/{i=$1} $1==\"inet\" && i~/^(en|utun)/{printf \"%s%s%s\", s, $2, (i~/^utun/ ? \" (VPN)\" : \"\"); s=\" / \"}'"
+    },
+    {
+      // Linux has no ifconfig by default; same output via iproute2.
+      "type": "command",
+      "condition": { "system": "Linux" },
+      "key": "{#38;2;255;255;255}󰩟{#} IP       : ",
+      "shell": "/bin/sh",
+      "text": "ip -4 -o addr | awk '$2~/^(en|eth|wl|tun|wg|tailscale|proton)/{sub(/\\/.*/, \"\", $4); printf \"%s%s%s\", s, $4, ($2~/^(tun|wg|tailscale|proton)/ ? \" (VPN)\" : \"\"); s=\" / \"}'"
     },
     {
       "type": "custom",
