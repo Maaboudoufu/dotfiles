@@ -27,8 +27,8 @@ run_fastfetch() {
   fi
 }
 
-# Kill the animator (CONT so a paused one actually receives the TERM).
-_ghost_stop() { [[ -n $_ghost_pid ]] && kill -TERM $_ghost_pid 2>/dev/null && kill -CONT $_ghost_pid 2>/dev/null; _ghost_pid= _ff_fresh= }
+# KILL, not TERM+CONT: a paused animator woken by CONT draws one last frame over the output before node handles the TERM.
+_ghost_stop() { [[ -n $_ghost_pid ]] && kill -KILL $_ghost_pid 2>/dev/null; _ghost_pid= _ff_fresh= }
 # Pause while a command runs (it may be vim/less etc. drawing over the screen).
 _ghost_pause() { _ff_fresh=; [[ -n $_ghost_pid ]] && kill -STOP $_ghost_pid 2>/dev/null }
 # After the command: resume if the screen hasn't scrolled (cursor + 3-line prompt still fits), else stop.
@@ -38,8 +38,12 @@ _ghost_resume() {
   # rendering fastfetch, so a cursor query here would time out and leak into the prompt.
   (( _ff_fresh )) && return
   local pos
+  # Echo off before asking: an instant reply can beat read -s and get printed as ^[[37;1R.
+  stty -echo < /dev/tty
   print -n '\e[6n' > /dev/tty
-  read -rs -t 0.2 -d R pos < /dev/tty
+  # Returns as soon as the terminal replies; the long timeout keeps a late reply from leaking into the prompt.
+  read -rs -t 2 -d R pos < /dev/tty
+  stty echo < /dev/tty
   pos=${${pos#*\[}%%;*}
   if [[ $pos == <-> ]] && (( pos + 3 <= LINES )); then kill -CONT $_ghost_pid 2>/dev/null; else _ghost_stop; fi
 }
