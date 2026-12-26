@@ -1,0 +1,119 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // ── Plugins and skills ────────────────────────────────────────────────
+  "plugins": [
+    "@dietrichgebert/ponytail@latest",
+    "superpowers@git+https://github.com/obra/superpowers.git#semver:^7.0.0"
+  ],
+
+  // Shared with Claude Code: these update when its marketplaces do.
+  "skills": [
+    "~/.claude/plugins/marketplaces/claude-plugins-official/plugins/frontend-design/skills",
+    "~/.claude/plugins/marketplaces/swiftui-expert-skill/swiftui-expert-skill",
+    "~/.claude/plugins/marketplaces/taste-skill/skills",
+    "~/.claude/plugins/marketplaces/ui-ux-pro-max-skill/.claude/skills",
+    // Must stay last: newer than the marketplace copy above, and the last match wins.
+    "~/.config/opencode/skills/ui-ux-pro-max"
+  ],
+
+  // Always-on rules.
+  "instructions": [
+    "~/.config/opencode/skills/caveman/SKILL.md",
+    "~/.claude/plugins/marketplaces/i-have-adhd/skills/i-have-adhd/SKILL.md"
+  ],
+
+  // ── Web access and MCP ────────────────────────────────────────────────
+  // Built-in web tools are off; searxng and tavily replace them.
+  "websearch": false,
+  "permissions": [
+    { "action": "webfetch", "resource": "*", "effect": "deny" },
+    { "action": "searxng_web_url_read", "resource": "*", "effect": "deny" }
+  ],
+  "mcp": {
+    "servers": {
+      "searxng": {
+        "type": "local",
+        "command": ["npx", "-y", "mcp-searxng"],
+        "environment": { "SEARXNG_URL": "http://10.0.20.2:8888" }
+      },
+      "tavily": {
+        "type": "remote",
+        "url": "https://mcp.tavily.com/mcp/",
+        "oauth": false,
+        "headers": { "Authorization": "Bearer {file:~/.tavily_api_key}" }
+      },
+      // Memory tools. plugins/agentmemory records sessions and starts the server.
+      "agentmemory": {
+        "type": "remote",
+        "url": "http://localhost:3111/agentmemory/mcp",
+        "oauth": false,
+        "headers": { "Authorization": "Bearer {file:~/.agentmemory/secret}" }
+      }
+    }
+  },
+
+  // ── Local models ──────────────────────────────────────────────────────
+  "providers": {
+    // LM Studio models are discovered automatically. These entries only cap context.
+    "lmstudio": {
+      "models": {
+        "qwen4-35b-a3b-mlx-24gb": {
+          "name": "Qwen4 35B A3B 2-bit",
+          "limit": { "context": 131072, "output": 32768 }
+        },
+        "qwen3.8-27b-uncensored-mlx": {
+          "name": "Qwen3.8 27B Uncensored",
+          "limit": { "context": 131072, "output": 32768 }
+        },
+        "qwen/qwen3.8-27b": {
+          "name": "Qwen3.8 27B",
+          "limit": { "context": 131072, "output": 32768 }
+        },
+        "thinkingmachines/inkling-2-mini": {
+          "name": "Inkling 2 Mini",
+          "limit": { "context": 131072, "output": 32768 }
+        }
+      }
+    },
+
+    // Not discovered, so capabilities are explicit: unlisted ones default to text + image.
+    "llamacpp": {
+      "name": "llama.cpp",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": { "baseURL": "http://10.0.20.3:8081/v1" },
+      "models": {
+        "orcarouter/Qwen3.8-27B-Uncensored:Q4_K_S": {
+          "name": "Qwen 3.8 27B Q4",
+          "capabilities": { "input": ["text"] },
+          "limit": { "context": 262144, "output": 32768 }
+        },
+        "HauhauCS/Qwen3.8-27B-Uncensored-Aggressive:Q5_K_P": {
+          "name": "Qwen 3.8 27B Q5",
+          "capabilities": { "input": ["text"] },
+          "limit": { "context": 196608, "output": 32768 }
+        },
+        "AtomicChat/Inkling-2-Mini-Uncensored:Q4_K": {
+          "name": "Inkling 2 Mini",
+          "capabilities": { "input": ["text"] },
+          "limit": { "context": 262144, "output": 32768 }
+        },
+        "OpenUncensored/Qwen4-35B-A3B-Uncensored:Q4_K_M": {
+          "name": "Qwen4 35B-A3B Q4",
+          "limit": { "context": 262144, "output": 32768 },
+          // The chat template rejects "medium".
+          "variants": [
+            { "id": "low", "settings": { "reasoningEffort": "low" } },
+            { "id": "xhigh", "settings": { "reasoningEffort": "xhigh" } },
+            { "id": "off", "settings": { "reasoningEffort": "off" } }
+          ]
+        },
+        "OpenUncensored/Qwen4-35B-A3B-Uncensored-NoThink:Q4_K_M": {
+          "name": "Qwen4 35B-A3B Q4 (no think)",
+          "capabilities": { "reasoning": { "supported": false } },
+          "limit": { "context": 262144, "output": 32768 }
+        }
+      }
+    }
+  }
+}

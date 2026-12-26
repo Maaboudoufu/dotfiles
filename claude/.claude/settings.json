@@ -33,6 +33,15 @@
         "hooks": [
           {
             "type": "command",
+            "command": "curl -sf -m 2 http://localhost:3111/agentmemory/livez >/dev/null || (cd ~ && agentmemory </dev/null >/dev/null 2>&1)",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
             "command": "/bin/sh -c 'rex __internal session-start --agent claude 2>/dev/null || true'",
             "timeout": 5
           }
@@ -61,7 +70,6 @@
     "ponytail@ponytail": true,
     "code-review@claude-plugins-official": true,
     "frontend-design@claude-plugins-official": true,
-    "claude-mem@thedotmack": true,
     "superpowers@claude-plugins-official": true,
     "humanizer@humanizer": true,
     "swiftui-expert@swiftui-expert-skill": true,
@@ -71,19 +79,14 @@
     "gopls-lsp@claude-plugins-official": true,
     "pyright-lsp@claude-plugins-official": true,
     "taste-skill@taste-skill": true,
-    "mattpocock-skills@claude-plugins-official": true
+    "mattpocock-skills@claude-plugins-official": true,
+    "agentmemory@agentmemory": true
   },
   "extraKnownMarketplaces": {
     "ponytail": {
       "source": {
         "source": "github",
         "repo": "DietrichGebert/ponytail"
-      }
-    },
-    "thedotmack": {
-      "source": {
-        "source": "github",
-        "repo": "thedotmack/claude-mem"
       }
     },
     "humanizer": {
@@ -114,6 +117,12 @@
       "source": {
         "source": "github",
         "repo": "Leonxlnx/taste-skill"
+      }
+    },
+    "agentmemory": {
+      "source": {
+        "source": "github",
+        "repo": "rohitg00/agentmemory"
       }
     }
   },

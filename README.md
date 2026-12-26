@@ -44,14 +44,17 @@ echo 'FF_LOGO=nixos' >> ~/.zshrc.local   # untracked, per-machine
 
 Regenerate the NixOS frames with `node fastfetch/.config/fastfetch/logo/nixos-gen.js`.
 
-## opencode offline fallback
+## agent memory
 
-When web search fails, opencode falls back to Kiwix ZIM archives in `~/zim` (rules in `opencode/.config/opencode/offline.md`). One-time setup per machine:
+Claude Code and opencode share one memory, [agentmemory](https://github.com/rohitg00/agentmemory). Each starts its server if needed: Claude Code from a `SessionStart` hook in `settings.json`, opencode from `opencode/.config/opencode/plugins/agentmemory`. One-time setup per machine:
 
 ```sh
-uv tool install openzim-mcp
-mkdir -p ~/zim   # put .zim files from library.kiwix.org here
+npm install -g @agentmemory/agentmemory
+mkdir -p ~/.agentmemory
+printf 'EMBEDDING_PROVIDER=local\nAGENTMEMORY_INJECT_CONTEXT=true\n' > ~/.agentmemory/.env   # on-device search, memories at session start
 ```
+
+Browse or delete memories at <http://localhost:3113>.
 
 ## not tracked
 

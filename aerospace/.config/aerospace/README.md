@@ -224,8 +224,7 @@ h_tiles                  h_tiles
 - ✅ **"Displays have separate Spaces" off** (`com.apple.spaces spans-displays = true`) —
   [AeroSpace's official guide](https://github.com/nikitabobko/AeroSpace/blob/main/docs/guide.adoc)
   recommends this against real multi-monitor bugs it causes (focus loss, performance).
-  Needs **one logout** to fully apply. Japanese UI: 「ディスプレイごとに個別の操作スペース」
-  (Mission Control, 4th toggle) — should now show **unchecked** after logout.
+  After **one logout**, the fourth Mission Control toggle should be **unchecked**.
 - ✅ **"Group windows by application" on** (`com.apple.dock expose-group-apps = true`) — also
   from AeroSpace's official guide: Mission Control otherwise shrinks windows oddly when
   AeroSpace stacks many into a corner.

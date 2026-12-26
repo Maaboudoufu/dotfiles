@@ -1,17 +1,14 @@
 {
   "$schema": "https://opencode.ai/v2/cli.json",
-  "diffs": {
-    "wrap": "word"
-  },
+  "theme": { "name": "system", "mode": "system" },
+  "cursor": { "style": "default" },
+  "animations": true,
   "session": {
     "sidebar": "auto",
     "scrollbar": false,
     "thinking": "show"
   },
-  "animations": true,
-  "theme": {
-    "name": "opencode"
-  },
+  "diffs": { "wrap": "word" },
   "attention": {
     "sound": true,
     "notifications": true
