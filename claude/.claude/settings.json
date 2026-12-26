@@ -134,9 +134,13 @@
     },
     "claude-fable-5-2": {
       "effortLevel": "xhigh"
+    },
+    "claude-opus-5-6": {
+      "effortLevel": "high"
     }
   },
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
-  "theme": "dark"
+  "theme": "dark",
+  "switchModelsOnFlag": true
 }
