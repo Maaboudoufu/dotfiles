@@ -18,7 +18,9 @@
   ],
 
   // Always-on rules.
+  // Not a global AGENTS.md: that would stop ~/.claude/CLAUDE.md from loading.
   "instructions": [
+    "~/.config/opencode/rules/git.md",
     "~/.config/opencode/skills/caveman/SKILL.md",
     "~/.claude/plugins/marketplaces/i-have-adhd/skills/i-have-adhd/SKILL.md"
   ],
@@ -50,6 +52,8 @@
     { "action": "shell", "resource": "git *branch *-D *", "effect": "deny" },
     { "action": "shell", "resource": "git *stash clear*", "effect": "deny" },
     { "action": "shell", "resource": "gh repo delete *", "effect": "deny" },
+    // No co-author trailers (backs up rules/git.md). Each ? covers upper and lower case.
+    { "action": "shell", "resource": "git *commit*?o-?uthored-?y*", "effect": "deny" },
     // Disks.
     { "action": "shell", "resource": "diskutil erase*", "effect": "deny" },
     { "action": "shell", "resource": "diskutil partitionDisk *", "effect": "deny" },
