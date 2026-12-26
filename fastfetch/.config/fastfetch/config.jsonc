@@ -126,25 +126,11 @@
       "format": "{name}"
     },
     {
-      "type": "localip",
-      "key": "{#38;2;255;255;255}󰩟{#} Local IP : ",
-      "namePrefix": "en",
-      "defaultRouteOnly": false,
-      "showIpv4": true,
-      "showIpv6": false,
-      "showPrefixLen": false,
-      "format": "{ipv4} ({ifname})"
-    },
-    // VPN tunnels are utun* on macOS; the line is hidden when no VPN is connected.
-    {
-      "type": "localip",
-      "key": "{#38;2;255;255;255}󰖂{#} VPN IP   : ",
-      "namePrefix": "utun",
-      "defaultRouteOnly": false,
-      "showIpv4": true,
-      "showIpv6": false,
-      "showPrefixLen": false,
-      "format": "{ipv4} ({ifname})"
+      // localip can't label the VPN on one line, so list en* (local) and utun* (VPN) IPv4s here.
+      "type": "command",
+      "key": "{#38;2;255;255;255}󰩟{#} IP       : ",
+      "shell": "/bin/sh",
+      "text": "ifconfig | awk '/^[a-z]/{i=$1} $1==\"inet\" && i~/^(en|utun)/{printf \"%s%s%s\", s, $2, (i~/^utun/ ? \" (VPN)\" : \"\"); s=\" / \"}'"
     },
     {
       "type": "custom",
