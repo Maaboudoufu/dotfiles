@@ -92,6 +92,11 @@ on-window-detected = [
     { check-further-callbacks = true, run = 'exec-and-forget bash ~/.config/aerospace/workspace-memory.sh restore "$AEROSPACE_WINDOW_ID"; bash ~/.config/aerospace/dwindle-new-window.sh' },
 ]
 
+# Treat native macOS tabs (Ghostty, Finder) as one window. Otherwise each tab
+# takes its own tile and leaves an empty hole. Needs an AeroSpace restart, not
+# just reload-config. https://github.com/nikitabobko/AeroSpace/issues/68
+experimental-native-tabs = true
+
 # Don't auto-reveal apps hidden with macOS ⌘H.
 automatically-unhide-macos-hidden-apps = false
 

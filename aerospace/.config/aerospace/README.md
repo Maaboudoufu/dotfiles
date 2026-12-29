@@ -231,13 +231,18 @@ h_tiles                  h_tiles
 
 ### If new windows still don't join the tiling layout
 
-Not a config problem — check these two:
+Not a config problem — check these three:
 
-1. **Accessibility permission.** AeroSpace moves/resizes windows entirely through the
+1. **Restart AeroSpace after `brew upgrade`.** The old server keeps running but macOS stops
+   it from seeing newly launched apps, so their windows float over the tiles
+   ([#2492](https://github.com/nikitabobko/AeroSpace/issues/2492)). `aerospace --version`
+   warns when client and server versions differ. Fix:
+   `osascript -e 'quit app "AeroSpace"'; sleep 2; open -a AeroSpace`
+2. **Accessibility permission.** AeroSpace moves/resizes windows entirely through the
    macOS Accessibility API. Without it granted, AeroSpace runs, hotkeys fire, workspaces
    switch — but no window ever actually moves. Check **System Settings → Privacy &
    Security → Accessibility** and confirm AeroSpace is listed and enabled.
-2. **Log out once** after the `spans-displays`/`expose-group-apps` changes above — both
+3. **Log out once** after the `spans-displays`/`expose-group-apps` changes above — both
    need it to take effect, not just a config reload.
 
 ## Optional, for the full empty-desktop look (not applied)
