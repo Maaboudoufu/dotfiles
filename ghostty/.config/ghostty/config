@@ -44,7 +44,7 @@ cursor-style-blink = true
 
 # --- Look ---
 # Colors + opacity live in looks/. Swap the file name to switch:
-#   looks/black       transparent black (0.45)
+#   looks/black       transparent black (0.67)
 #   looks/catppuccin  catppuccin mocha glass (0.4)
 config-file = looks/black
 

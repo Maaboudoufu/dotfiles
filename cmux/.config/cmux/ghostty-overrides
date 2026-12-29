@@ -1,0 +1,5 @@
+# Loaded by cmux only, after ~/.config/ghostty/looks/*.
+# cmux draws the glass darker than Ghostty at the same opacity, so it needs a
+# lower value than looks/black (0.67) to look the same.
+# https://github.com/manaflow-ai/cmux/issues/1674
+background-opacity = 0.45

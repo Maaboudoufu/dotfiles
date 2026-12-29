@@ -1,0 +1,3 @@
+# cmux-only Ghostty overrides. They must be an include: Ghostty loads
+# `config-file` entries last, so ghostty/looks/* would beat a value set here.
+config-file = ~/.config/cmux/ghostty-overrides
