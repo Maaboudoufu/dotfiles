@@ -79,10 +79,15 @@
       },
       // Memory tools. plugins/agentmemory records sessions and starts the server.
       "agentmemory": {
-        "type": "remote",
-        "url": "http://localhost:3111/agentmemory/mcp",
-        "oauth": false,
-        "headers": { "Authorization": "Bearer {file:~/.agentmemory/secret}" }
+        // Local, not the HTTP URL: its routes return 404 for a few seconds after the Mac wakes.
+        // OpenCode never retries a URL that answers 404, but it keeps a local server's tools
+        // and reconnects on the next call. Until then /mcps can show it as failed.
+        "type": "local",
+        "command": ["agentmemory", "mcp"],
+        "cwd": "~",
+        "pool": true,
+        // Fail when the server is down instead of saving to a separate local file.
+        "environment": { "AGENTMEMORY_FORCE_PROXY": "1" }
       }
     }
   },
