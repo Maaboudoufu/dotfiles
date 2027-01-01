@@ -9,6 +9,9 @@ FRAMES_DIR="$CACHE_DIR/frames"
 NUM_FRAMES=90
 FRAME_LINES=23
 
+# Before deleting the old frames: without donut there would be no new ones.
+command -v donut >/dev/null || { echo "donut not found in PATH" >&2; exit 1; }
+
 mkdir -p "$FRAMES_DIR"
 rm -f "$FRAMES_DIR"/*.png
 

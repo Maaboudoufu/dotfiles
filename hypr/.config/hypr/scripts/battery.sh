@@ -17,8 +17,11 @@ else
     exit 0
 fi
 
-s=$(cat /sys/class/power_supply/BAT0/status 2>/dev/null \
-    || cat /sys/class/power_supply/BAT1/status 2>/dev/null)
+# Charging when either one is.
+s=
+for b in BAT0 BAT1; do
+    [ "$(cat "/sys/class/power_supply/$b/status" 2>/dev/null)" = "Charging" ] && s=Charging
+done
 
 total=20
 filled=$(( p * total / 100 ))

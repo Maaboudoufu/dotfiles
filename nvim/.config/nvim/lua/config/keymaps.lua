@@ -19,8 +19,10 @@ vim.keymap.set("n", "gx", function()
 
   -- Ensure a file was found before proceeding
   if file and file ~= "" then
-    if file:match("%.pdf$") then
-      local file_uri = "file://" .. file
+    -- Only local PDFs, and only where cmux exists
+    local is_url = file:match("^%a[%w+.-]*://")
+    if file:match("%.pdf$") and not is_url and vim.fn.executable("cmux") == 1 then
+      local file_uri = vim.uri_from_fname(file)
       vim.fn.jobstart({ "cmux", "browser", "open-split", file_uri })
     else
       vim.ui.open(file)
