@@ -44,7 +44,7 @@ function petFor(model: { providerID: string; modelID: string } | undefined) {
   // claude-agent also lists bare aliases such as "opus".
   if (model.providerID === "claude-agent" || id.includes("claude")) return "clawd"
   // gpt-<number> leaves out the open-weight gpt-oss models.
-  if (model.providerID === "openai" || /(^|[/.])gpt-\d|codex/.test(id)) return "byte"
+  if (model.providerID === "openai" || /\bgpt-\d|codex/.test(id)) return "byte"
 }
 
 // Sleeps until the next frame is due, and only while the calling component is mounted.
@@ -90,32 +90,33 @@ function Byte(props: { mood: Mood }) {
 export default Plugin.define({
   id: "pets",
   setup(context) {
-    const [finished, setFinished] = createSignal<string>()
-    let celebration: ReturnType<typeof setTimeout>
-    const stop = context.data.on("session.execution.succeeded", (event) => {
-      clearTimeout(celebration)
-      setFinished(event.data.sessionID)
-      celebration = setTimeout(() => setFinished(undefined), CELEBRATE_MS)
-    })
-
     function Pet(props: { sessionID?: string }) {
       const size = useTerminalDimensions()
       const pet = createMemo(() => petFor(context.ui.model.current()))
       const fits = (rows: number) => size().height >= MIN_OTHER_ROWS + rows
-      const mood = createMemo((): Mood => {
-        if (!props.sessionID) return "idle"
-        if (context.data.session.status(props.sessionID) === "running") return "working"
-        return finished() === props.sessionID ? "done" : "idle"
-      })
+      const running = createMemo(() => !!props.sessionID && context.data.session.status(props.sessionID) === "running")
+      const [celebrating, setCelebrating] = createSignal(false)
+      let celebration: ReturnType<typeof setTimeout>
+      onCleanup(() => clearTimeout(celebration))
+      onCleanup(
+        context.data.on("session.execution.succeeded", (event) => {
+          if (event.data.sessionID !== props.sessionID) return
+          clearTimeout(celebration)
+          setCelebrating(true)
+          celebration = setTimeout(() => setCelebrating(false), CELEBRATE_MS)
+        }),
+      )
+      // Otherwise a quick follow-up that fails or is interrupted would still end on "done!".
+      // The event, not running(): a run that fails at once is over before that is seen to change.
+      onCleanup(
+        context.data.on("session.execution.started", (event) => {
+          if (event.data.sessionID === props.sessionID) setCelebrating(false)
+        }),
+      )
+      const mood = (): Mood => (running() ? "working" : celebrating() ? "done" : "idle")
       const label = () => ({ idle: "", working: "working…", done: "done!" })[mood()]
       const Row = (row: { rows: number; children: any }) => (
-        <box
-          flexDirection="row"
-          flexShrink={0}
-          gap={2}
-          alignSelf={props.sessionID ? "flex-start" : "center"}
-          marginLeft={props.sessionID ? 2 : 0}
-        >
+        <box flexDirection="row" flexShrink={0} gap={2} marginLeft={2}>
           {row.children}
           <Show when={label()}>
             <text fg={context.theme.text.base} marginTop={Math.floor((row.rows - 1) / 2)}>
@@ -142,10 +143,5 @@ export default Plugin.define({
 
     context.ui.slot({ prepend: "home.footer", render: () => <Pet /> })
     context.ui.slot({ prepend: "session.composer.top", render: (input) => <Pet sessionID={input.sessionID} /> })
-
-    return () => {
-      clearTimeout(celebration)
-      stop()
-    }
   },
 })
