@@ -3,14 +3,13 @@
 
 EVENT=$(cat)
 EVENT_TYPE=$(echo "$EVENT" | jq -r '.hook_event_name // "unknown"')
-TOOL=$(echo "$EVENT" | jq -r '.tool_name // ""')
 
 case "$EVENT_TYPE" in
     "Stop")
         cmux notify --title "Claude Code" --body "Session complete"
         ;;
-    "PostToolUse")
-        case "$TOOL" in Task|Agent) cmux notify --title "Claude Code" --body "Agent finished" ;; esac
+    "SubagentStop") # not PostToolUse: that fires as soon as a background agent starts
+        cmux notify --title "Claude Code" --body "Agent finished"
         ;;
 esac
 exit 0

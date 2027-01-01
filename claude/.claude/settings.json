@@ -31,9 +31,9 @@
         ]
       }
     ],
-    "PostToolUse": [
+    "SubagentStop": [
       {
-        "matcher": "Task",
+        "matcher": ".+",
         "hooks": [
           {
             "type": "command",
@@ -76,7 +76,7 @@
   "enableWorkflows": true,
   "statusLine": {
     "type": "command",
-    "command": "'/home/mapo/.local/share/ghostex/hooks/agent-statusline.sh'",
+    "command": "s=\"$HOME/.local/share/ghostex/hooks/agent-statusline.sh\"; [ ! -x \"$s\" ] || exec \"$s\"",
     "padding": 0
   },
   "enabledPlugins": {
