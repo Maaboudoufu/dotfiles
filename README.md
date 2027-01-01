@@ -80,6 +80,30 @@ printf 'EMBEDDING_PROVIDER=local\nAGENTMEMORY_INJECT_CONTEXT=true\n' > ~/.agentm
 
 Browse or delete memories at <http://localhost:3113>.
 
+## opencode pets
+
+`opencode/.config/opencode/plugins/pets` shows an animated pet above the prompt: Clawd for Claude models, Codex's Byte for OpenAI models. Clawd works as is. Byte is OpenAI's artwork, so build his image once per machine (needs [uv](https://docs.astral.sh/uv/)):
+
+```sh
+curl -fsSL https://persistent.oaistatic.com/codex/pets/v1/codex-spritesheet-v4.webp | uv run --no-project --with pillow python -c '
+import io, sys
+from PIL import Image
+sheet = Image.open(io.BytesIO(sys.stdin.buffer.read())).convert("RGBA")
+frames = [(row, col) for row, count in ((0, 4), (7, 4), (4, 5)) for col in range(count)]  # idle, working, done
+strip = Image.new("RGBA", (166 * len(frames), 192))
+for i, (row, col) in enumerate(frames):
+    x, y = col * 192 + 13, row * 208 + 8
+    strip.paste(sheet.crop((x, y, x + 166, y + 192)), (i * 166, 0))
+strip.putalpha(strip.getchannel("A").point(lambda a: 255 * (a >= 128)))
+strip.quantize(128).save(sys.argv[1], optimize=True)
+' ~/.config/opencode/plugins/pets/byte.png
+```
+
+Byte is drawn as a real image in terminals with Kitty graphics, such as Ghostty, and as coarse blocks elsewhere.
+
 ## not tracked
+
+`opencode/.config/opencode/plugins/pets/byte.png` is not mine to publish, see above.
+
 
 `opencode/.config/opencode/service.json` holds a password and is gitignored.

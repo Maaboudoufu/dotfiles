@@ -5,6 +5,8 @@
 .tmp_debug
 # secrets
 opencode/.config/opencode/service.json
+# OpenAI's artwork, see README
+opencode/.config/opencode/plugins/pets/byte.png
 /codex/.codex/*
 !/codex/.codex/config.toml
 .env
