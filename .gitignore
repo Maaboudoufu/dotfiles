@@ -5,6 +5,8 @@
 .tmp_debug
 # secrets
 opencode/.config/opencode/service.json
+/codex/.codex/*
+!/codex/.codex/config.toml
 .env
 *.pem
 *.key

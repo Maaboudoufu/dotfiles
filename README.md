@@ -13,17 +13,41 @@ sudo pacman -S stow
 
 git clone https://github.com/Maaboudoufu/dotfiles ~/.dotfiles
 cd ~/.dotfiles
+mkdir -p -m 700 ~/.claude ~/.codex   # keep credentials and history outside the repo
 stow -t ~ */        # everything
 stow -t ~ ghostty   # or one package
 ```
 
-Move any existing config out of the way first, or stow will refuse to overwrite it.
+Stow refuses to overwrite existing files. For an existing Codex config, see CLI privacy below.
 
 ## packages
 
 - **macOS**: `aerospace`, `autoraise`, `borders`, `cmux`, `ghostty`, `sketchybar`
 - **Arch / Hyprland**: `hypr`, `kitty`, `wofi`, `qt6ct`, `xsettingsd`, `nwg-look`, `htop`, `autostart`, `bash`
-- **Shared**: `btop`, `fastfetch`, `git`, `nvim`, `opencode`, `zsh`
+- **Shared**: `btop`, `claude`, `codex`, `fastfetch`, `git`, `nvim`, `opencode`, `zsh`
+
+## CLI privacy
+
+On a fresh machine, `stow --no-folding -t ~ claude codex` links the configs without
+linking the whole state directories. If you already have `~/.codex/config.toml`,
+keep it local and merge the privacy settings from `codex/.codex/config.toml`
+instead. Codex writes project trust and other machine-specific settings back to
+its config, so review any changes before committing.
+
+OpenCode's Claude Agent skips Claude Code's settings file. Run these once per
+machine from a separate terminal, outside an active OpenCode session. Changing
+service settings stops the server. The service file contains a local password.
+
+```sh
+opencode service set env CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC 1
+opencode service set env CLAUDE_CODE_ENABLE_TELEMETRY 0
+opencode service set env CLAUDE_CODE_ATTRIBUTION_HEADER 0
+opencode service set env CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL 1
+opencode service set env CLAUDE_CODE_DISABLE_TERMINAL_TITLE 1
+opencode service start
+```
+
+Claude Code auto-updates are disabled. Run `claude update` manually.
 
 ## ghostty looks
 
