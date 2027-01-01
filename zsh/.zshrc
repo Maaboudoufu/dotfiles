@@ -10,6 +10,7 @@ unalias clear 2>/dev/null
 : ${FF_LOGO:=ghostty}
 
 run_fastfetch() {
+  (( $+commands[fastfetch] && $+commands[node] )) || return 0
   _ghost_stop
   local out
   local logo=~/.config/fastfetch/logo/$FF_LOGO
@@ -37,14 +38,18 @@ _ghost_resume() {
   # Just drawn by clear/startup: nothing scrolled, and the terminal is still busy
   # rendering fastfetch, so a cursor query here would time out and leak into the prompt.
   (( _ff_fresh )) && return
-  local pos
+  local pos chunk typed
   # Echo off before asking: an instant reply can beat read -s and get printed as ^[[37;1R.
   stty -echo < /dev/tty
   print -n '\e[6n' > /dev/tty
   # Returns as soon as the terminal replies; the long timeout keeps a late reply from leaking into the prompt.
-  read -rs -t 2 -d R pos < /dev/tty
+  # Anything typed while the command ran comes first, so read on until the reply itself, and give the rest back.
+  while read -rs -t 2 -d R chunk < /dev/tty; do
+    pos+=$chunk; [[ $pos == *$'\e['<->\;<-> ]] && break; pos+=R
+  done
   stty echo < /dev/tty
-  pos=${${pos#*\[}%%;*}
+  typed=${pos%$'\e['*}; [[ -n $typed ]] && print -rz -- "${typed%$'\n'}"
+  pos=${${pos##*\[}%%;*}
   if [[ $pos == <-> ]] && (( pos + 3 <= LINES )); then kill -CONT $_ghost_pid 2>/dev/null; else _ghost_stop; fi
 }
 preexec_functions+=(_ghost_pause)
@@ -86,9 +91,6 @@ HISTSIZE=50000
 SAVEHIST=50000
 setopt share_history hist_ignore_all_dups hist_ignore_space
 
-# Completion
-autoload -Uz compinit && compinit
-
 # Plugin dir: brew (macOS) or distro packages (Arch: /usr/share/zsh/plugins)
 if [[ -d /opt/homebrew/share ]]; then
   _zplug=/opt/homebrew/share
@@ -97,15 +99,18 @@ else
   _zplug=/usr/share/zsh/plugins
 fi
 
+# Completion - after fpath, or brew's completions are never found
+autoload -Uz compinit && compinit
+
 # Pure prompt (brew: pure / AUR: zsh-pure-prompt)
 autoload -U promptinit; promptinit
-prompt pure 2>/dev/null
+prompt pure &>/dev/null
 
 # Auto suggestions
-source "$_zplug/zsh-autosuggestions/zsh-autosuggestions.zsh"
+[[ -r $_zplug/zsh-autosuggestions/zsh-autosuggestions.zsh ]] && source $_zplug/zsh-autosuggestions/zsh-autosuggestions.zsh
 
 # Syntax highlighting - keep this LAST
-source "$_zplug/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+[[ -r $_zplug/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] && source $_zplug/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 unset _zplug
 
 # bun completions
@@ -116,7 +121,7 @@ export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
 # Added by LM Studio CLI (lms)
-export PATH="$PATH:/Users/apple/.lmstudio/bin"
+export PATH="$PATH:$HOME/.lmstudio/bin"
 # End of LM Studio CLI section
 
 
@@ -131,5 +136,4 @@ function y() {
 	rm -f -- "$tmp"
 }
 
-
-eval "$(zoxide init zsh)"
+(( $+commands[zoxide] )) && eval "$(zoxide init zsh)"

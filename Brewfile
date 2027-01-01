@@ -64,6 +64,8 @@ brew "nvtop"
 brew "opencode"
 # Drop-in replacement for Terraform. Infrastructure as Code Tool
 brew "opentofu"
+# Simple, fast and user-friendly alternative to find
+brew "fd"
 # PDF rendering library (based on the xpdf-3.0 code base)
 brew "poppler"
 # Command-line shell and scripting language
@@ -108,6 +110,8 @@ brew "yazi"
 brew "zsh-autosuggestions"
 # Fish shell like syntax highlighting for zsh
 brew "zsh-syntax-highlighting"
+# Shell extension to navigate your filesystem faster
+brew "zoxide"
 # A window border system for macOS
 brew "felixkratz/formulae/borders"
 # Custom macOS statusbar with shell plugin, interaction and graph support

@@ -8,23 +8,32 @@ Each folder is a package that mirrors `$HOME`.
 ```sh
 # macOS
 brew install stow
-# Arch
-sudo pacman -S stow
+# Arch, plus zsh-pure-prompt from the AUR
+sudo pacman -S stow zsh zsh-autosuggestions zsh-syntax-highlighting zoxide fastfetch nodejs yazi
 
 git clone https://github.com/Maaboudoufu/dotfiles ~/.dotfiles
 cd ~/.dotfiles
-mkdir -p -m 700 ~/.claude ~/.codex   # keep credentials and history outside the repo
-stow -t ~ */        # everything
-stow -t ~ ghostty   # or one package
+
+# Create these first. Stow links a missing folder as a whole, and apps would then
+# write credentials, history and other configs into the repo.
+mkdir -p ~/.config
+mkdir -p -m 700 ~/.claude ~/.codex
+mkdir -p ~/Library/"Application Support"/com.cmuxterm.app   # macOS
+
+# macOS
+sh brew-bundle-install.sh   # every app and tool, takes a while
+stow -t ~ aerospace autoraise borders btop claude cmux codex fastfetch ghostty git nvim opencode sketchybar yazi zsh
+# Arch: first move ~/.bashrc, ~/.bash_profile and ~/.bash_logout out of the way
+stow -t ~ autostart bash btop claude codex fastfetch git gtk-3.0 htop hypr kitty nvim opencode qt6ct wofi xsettingsd yazi zsh
 ```
 
-Stow refuses to overwrite existing files. For an existing Codex config, see CLI privacy below.
+Name a single package to install only that one. Stow refuses to overwrite existing files. For an existing Codex config, see CLI privacy below.
 
 ## packages
 
 - **macOS**: `aerospace`, `autoraise`, `borders`, `cmux`, `ghostty`, `sketchybar`
-- **Arch / Hyprland**: `hypr`, `kitty`, `wofi`, `qt6ct`, `xsettingsd`, `nwg-look`, `htop`, `autostart`, `bash`
-- **Shared**: `btop`, `claude`, `codex`, `fastfetch`, `git`, `nvim`, `opencode`, `zsh`
+- **Arch / Hyprland**: `hypr`, `kitty`, `wofi`, `qt6ct`, `gtk-3.0`, `xsettingsd`, `htop`, `autostart`, `bash`
+- **Shared**: `btop`, `claude`, `codex`, `fastfetch`, `git`, `nvim`, `opencode`, `yazi`, `zsh`
 
 ## CLI privacy
 
@@ -99,7 +108,7 @@ strip.quantize(128).save(sys.argv[1], optimize=True)
 ' ~/.config/opencode/plugins/pets/byte.png
 ```
 
-Byte is drawn as a real image in terminals with Kitty graphics, such as Ghostty, and as coarse blocks elsewhere.
+Restart OpenCode afterwards. Byte is drawn as a real image in terminals with Kitty graphics, such as Ghostty, and as coarse blocks elsewhere.
 
 ## not tracked
 

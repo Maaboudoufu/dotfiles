@@ -4,11 +4,27 @@
 *.bak-*
 .tmp_debug
 # secrets
-opencode/.config/opencode/service.json
+opencode/.config/opencode/service.json*
+opencode/.config/opencode/auth.json
+git/.config/git/credentials
 # OpenAI's artwork, see README
 opencode/.config/opencode/plugins/pets/byte.png
 /codex/.codex/*
 !/codex/.codex/config.toml
 .env
+.env.*
+.envrc
+.netrc
+.zshrc.local
+id_rsa*
+id_ed25519*
 *.pem
 *.key
+# private state that apps write next to their config
+**/.claude/settings.local.json
+.*_history
+*.log
+*.db
+*.sqlite*
+/cmux/Library/Application Support/com.cmuxterm.app/*
+!/cmux/Library/Application Support/com.cmuxterm.app/config.ghostty
