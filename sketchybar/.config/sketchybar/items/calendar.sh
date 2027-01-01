@@ -19,7 +19,8 @@ calendar=(
 )
 
 sketchybar --add item calendar right \
-  --set calendar "${calendar[@]}"
+  --set calendar "${calendar[@]}" \
+  --subscribe calendar system_woke # the loop ends itself after a sleep; see script.sh
 
 add_separator "0" "right"
 

@@ -21,7 +21,8 @@ mkdir -p -m 700 ~/.claude ~/.codex
 mkdir -p ~/Library/"Application Support"/com.cmuxterm.app   # macOS
 
 # macOS
-sh brew-bundle-install.sh   # every app and tool, takes a while
+sh brew-bundle-install.sh   # apps and tools, takes a while
+brew install sbmpost/autoraise/autoraise   # focus follows mouse, not in the Brewfile
 stow -t ~ aerospace autoraise borders btop claude cmux codex fastfetch ghostty git nvim opencode sketchybar yazi zsh
 # Arch: first move ~/.bashrc, ~/.bash_profile and ~/.bash_logout out of the way
 stow -t ~ autostart bash btop claude codex fastfetch git gtk-3.0 htop hypr kitty nvim opencode qt6ct wofi xsettingsd yazi zsh
