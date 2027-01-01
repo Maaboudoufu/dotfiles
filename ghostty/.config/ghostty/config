@@ -52,7 +52,8 @@ config-file = looks/black
 macos-icon = glass
 
 # --- Misc ---
-scrollback-limit = 10000
+# Bytes, not lines.
+scrollback-limit = 50000000
 mouse-hide-while-typing = true
 copy-on-select = true
 keybind = global:cmd+enter=toggle_quick_terminal

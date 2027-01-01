@@ -86,7 +86,7 @@ after-startup-command = ['exec-and-forget bash ~/.config/aerospace/workspace-mem
 # tiling tree or dwindle-new-window.sh will join-with/tile them like a real window.
 on-window-detected = [
     { if = { app-id = 'com.apple.systempreferences' }, run = 'layout floating' },
-    { if = { window-title-regex-substring = '^(Open|Save|Save As)' }, run = 'layout floating' },
+    { if = { window-title-regex-substring = '^(Open|Save)( |…|$)' }, run = 'layout floating' },
     { if = { window-title-regex-substring = 'Picture in Picture' }, run = 'layout floating' },
     # Restore first, then dwindle, in one shell so dwindle sees the final workspace.
     { check-further-callbacks = true, run = 'exec-and-forget bash ~/.config/aerospace/workspace-memory.sh restore "$AEROSPACE_WINDOW_ID"; bash ~/.config/aerospace/dwindle-new-window.sh' },

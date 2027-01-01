@@ -2,7 +2,7 @@
 
 Tiling-WM config for macOS ([AeroSpace](https://github.com/nikitabobko/AeroSpace)) built to mirror
 **Hyprland's default keybinds *and* default look**, adapted to Mac conventions: **vim `hjkl`**
-window navigation, Hyprland's stock gaps and smart-gaps behavior, cursor warp on focus,
+window navigation, Hyprland's stock gaps and smart-gaps behavior,
 Hyprland-like dwindle insertion, and macOS-level tweaks so tiles *snap* instead of drifting.
 
 - **Config file:** `~/.config/aerospace/aerospace.toml`
@@ -30,7 +30,7 @@ shortcuts. **Option (`alt`)** is AeroSpace's own default and stays out of the wa
 
 | Keys | Action | Hyprland origin |
 |------|--------|-----------------|
-| `⌥ Enter` | Open terminal (Terminal.app) | `SUPER+Q` → terminal *(moved to Enter, i3/sway-style)* |
+| `⌘ Enter` | Toggle the Ghostty quick terminal (bound in Ghostty, not here) | `SUPER+Q` → terminal |
 | `⌥ Q` | Close / quit window (quits app if last window) | `SUPER+C` → killactive *(moved to Q, mac ⌘Q-style)* |
 | `⌥ M` | Reload AeroSpace config | `SUPER+M` → exit *(no mac analog)* |
 | `⌥ E` | Open Finder | `SUPER+E` → file manager |
@@ -45,7 +45,7 @@ shortcuts. **Option (`alt`)** is AeroSpace's own default and stays out of the wa
 | `⌥ S` | Toggle to/from scratchpad workspace `S` | `SUPER+S` → special workspace |
 | `⌥⇧ S` | Send window to workspace `S` | `SUPER+SHIFT+S` |
 | `⌥ Tab` | Previous workspace (back-and-forth) | *(replaces `SUPER`+scroll cycling)* |
-| `⌥⇧ Tab` | Move current workspace to next monitor | *(extra)* |
+| `⌥⇧ Tab` | Move window to the next monitor (and follow) | *(extra)* |
 | `⌥⇧ R` | Enter **resize mode** | *(replaces `SUPER`+right-mouse-drag)* |
 
 > `⌥C` is intentionally **unbound / free** (was terminal, then close — both relocated).
@@ -69,7 +69,7 @@ What Hyprland actually ships out of the box, and where each piece lands here:
 | Hyprland default | Meaning | Ported as |
 |------------------|---------|-----------|
 | `gaps_in = 5` | per window edge → **10 px between windows** | `[gaps] inner.* = 10` |
-| `gaps_out = 20` | 20 px window ↔ screen edge | `[gaps] outer.* = 20` |
+| `gaps_out = 20` | 20 px window ↔ screen edge | `[gaps] outer.*` = 10, or 8 for a lone window |
 | `col.active_border` / `col.inactive_border` | colored focus border | `borders` (JankyBorders), see below |
 | `rounding = 10` | rounded corners | **free** — macOS already rounds corners (~10 pt) |
 | `drop_shadow = true` | window shadows | **free** — macOS native |
@@ -83,7 +83,7 @@ AeroSpace has no native "zero gap for a lone window" option (the maintainer
 [declined it](https://github.com/nikitabobko/AeroSpace/discussions/1009)). `smart-gaps.sh`
 works around this the way [pkwsz/aerospace-dynamic-gaps](https://github.com/pkwsz/aerospace-dynamic-gaps)
 does: count windows on the focused workspace, rewrite the `outer.*` values in
-`aerospace.toml` to `0` (or back to `20`), and `aerospace reload-config`. Hooked into
+`aerospace.toml` to `8` (or back to `10`), and `aerospace reload-config`. Hooked into
 `on-focus-changed`, since that fires on switch, open, and close.
 
 - **Known limitation:** a transient popup/panel counts as a second window, so it
@@ -102,8 +102,8 @@ launchd agent (`homebrew.mxcl.borders`), reading `~/.config/borders/bordersrc`
 from there would just fight the service over args, since a second invocation
 updates the already-running instance's config instead of starting a new one.
 
-`active_color` and `inactive_color` are set to the same value on purpose —
-no color change on focus loss, every window stays the same border color.
+`inactive_color` is transparent on purpose: AeroSpace parks the windows of hidden
+workspaces 1 pt inside the screen corner, and a visible border would show there.
 
 Two other things that look like "less colored when unfocused" but aren't
 borders:
@@ -125,18 +125,6 @@ Spotlight again, unchanged from stock macOS.
 ---
 
 ## The Hyprland feel — snappiness & focus behavior
-
-### Cursor warps to the focused window
-
-Hyprland warps the pointer to whatever you focus (`cursor:no_warps = false` is its default).
-Ported in the toml as:
-
-```toml
-on-focus-changed = ['move-mouse window-lazy-center']
-```
-
-`lazy` = the mouse only jumps when it isn't already inside the newly focused window, so
-clicking a window never yanks the cursor.
 
 ### Focus crosses monitors, never wraps
 
@@ -162,14 +150,11 @@ defaults write -g NSWindowShouldDragOnGesture -bool true
 - **Undo:** `defaults delete -g NSAutomaticWindowAnimationsEnabled` (and/or
   `NSWindowShouldDragOnGesture`), then log out/in.
 
-### Focus follows mouse — deliberately not ported
+### Focus follows mouse — AutoRaise
 
 Hyprland focuses whatever the pointer hovers (`follow_mouse = 1`). AeroSpace has no native
-focus-follows-mouse, and macOS's overlapping floating windows, menus and dialogs make
-hover-focus janky in practice. If you want it anyway, the usual companion daemon is
-[AutoRaise](https://github.com/sbmpost/AutoRaise) (third-party, not in homebrew-core, needs
-the Accessibility permission). The cursor-warp above covers the keyboard-driven half of that
-loop.
+equivalent, so [AutoRaise](https://github.com/sbmpost/AutoRaise) does it, configured in the
+`autoraise` package. It needs the Accessibility permission; hold `⌃` to pause it.
 
 ### Dwindle/BSP insertion — approximated with a callback
 
@@ -208,7 +193,7 @@ h_tiles                  h_tiles
 |------------------|-----|-----------------|
 | `SUPER` + mouse move/resize | macOS has no config mouse-drag bind | `⌥⇧hjkl` move · `⌥⇧R` resize mode · `Ctrl+Cmd`-drag (see tweaks) |
 | `SUPER` + scroll to cycle workspaces | no mouse-scroll bind in AeroSpace | `⌥Tab` |
-| `follow_mouse = 1` (focus follows mouse) | not supported by AeroSpace | cursor warp on focus · optional [AutoRaise](https://github.com/sbmpost/AutoRaise) |
+| `follow_mouse = 1` (focus follows mouse) | not supported by AeroSpace | [AutoRaise](https://github.com/sbmpost/AutoRaise), see the `autoraise` package |
 | Animations (window pop-in, workspace slide) | a macOS WM can't drive compositor animations | macOS drift disabled instead — snap beats drift |
 | Media / brightness `XF86*` keys | macOS handles these natively | — |
 

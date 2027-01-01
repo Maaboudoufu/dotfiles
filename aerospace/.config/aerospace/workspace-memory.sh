@@ -26,7 +26,8 @@ KEEP_DAYS=30
 dir=$HOME/.local/state/aerospace
 mkdir -p "$dir"
 db=$dir/workspace-memory.tsv   # id  bundle  workspace  epoch  title
-pid=$(pgrep -x AeroSpace | head -1)
+# -a: pgrep skips its own ancestors, and AeroSpace is the one running this.
+pid=$(pgrep -a -x AeroSpace | head -1)
 [ -n "$pid" ] || exit 0
 handled=$dir/workspace-memory.handled.$pid
 start=$dir/workspace-memory.start.$pid

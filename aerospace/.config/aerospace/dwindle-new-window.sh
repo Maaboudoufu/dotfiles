@@ -29,7 +29,11 @@ window_info=$(
 
 workspace=${window_info%%|*}
 parent_layout=${window_info#*|}
-window_count=$("$AEROSPACE_BIN" list-windows --workspace "$workspace" --count)
+# Count tiled windows only: a floating one would trigger join-with on just two tiles.
+window_count=$(
+    "$AEROSPACE_BIN" list-windows --workspace "$workspace" --format '%{window-parent-container-layout}' |
+        grep -cE '_(tiles|accordion)$'
+)
 
 # Floating windows and dialogs report a `floating` parent and must not affect
 # the tiling tree.
