@@ -49,7 +49,7 @@ export default Plugin.define({
       }
     })
 
-    // Session instructions, not event.system: the Claude Agent provider drops parts that hooks add there.
+    // Session instructions, not event.system: before OpenCode 2.7.0, Claude Agent drops parts that hooks add there.
     async function sync(sessionID: string) {
       const { model, parentID } = await ctx.session.get({ sessionID })
       for (const [providerID, mode] of Object.entries(MODES)) {

@@ -85,14 +85,19 @@ Claude Code and opencode share one memory, [agentmemory](https://github.com/rohi
 ```sh
 npm install -g @agentmemory/agentmemory
 mkdir -p ~/.agentmemory
-printf 'EMBEDDING_PROVIDER=local\nAGENTMEMORY_INJECT_CONTEXT=true\n' > ~/.agentmemory/.env   # on-device search, memories at session start
+printf 'EMBEDDING_PROVIDER=local\nAGENTMEMORY_INJECT_CONTEXT=true\nMAX_OBS_PER_SESSION=2000\n' > ~/.agentmemory/.env   # on-device search, memories at session start
+printf 'AGENTMEMORY_LLM_PROVIDER=agent-sdk\nAGENTMEMORY_ALLOW_AGENT_SDK=true\nANTHROPIC_MODEL=haiku\nUSER=%s\n' "$USER" >> ~/.agentmemory/.env   # optional: summaries and lasting memories
 ```
+
+The last line sends session logs to Claude Haiku on your Claude subscription and counts toward its limits. `USER` is needed on macOS: agentmemory does not pass it on, and without it Claude cannot find its login in the Keychain.
+
+Claude only sees recalled memories in opencode 2.7.0 or later, so the Brewfile uses opencode's own tap. Homebrew's `opencode` can lag behind.
 
 Browse or delete memories at <http://localhost:3113>.
 
 ## opencode pets
 
-`opencode/.config/opencode/plugins/pets` shows an animated pet above the prompt: Clawd for Claude models, Codex's Byte for OpenAI models. Clawd works as is. Byte is OpenAI's artwork, so build his image once per machine (needs [uv](https://docs.astral.sh/uv/)):
+`opencode/.config/opencode/plugins/pets` shows an animated pet, bottom left on the home screen and above the prompt in a chat: Clawd for Claude models, Codex's Byte for OpenAI models. Clawd works as is. Byte is OpenAI's artwork, so build his image once per machine (needs [uv](https://docs.astral.sh/uv/)):
 
 ```sh
 curl -fsSL https://persistent.oaistatic.com/codex/pets/v1/codex-spritesheet-v4.webp | uv run --no-project --with pillow python -c '

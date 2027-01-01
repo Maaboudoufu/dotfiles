@@ -61,7 +61,7 @@ brew "node"
 # Interactive GPU process monitor
 brew "nvtop"
 # AI coding agent, built for the terminal
-brew "opencode"
+brew "anomalyco/tap/opencode-v2", trusted: true
 # Drop-in replacement for Terraform. Infrastructure as Code Tool
 brew "opentofu"
 # Simple, fast and user-friendly alternative to find
