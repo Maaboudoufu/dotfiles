@@ -1,20 +1,15 @@
 #!/bin/bash
-export RELPATH=$(dirname $0)/../..
-shopt -s expand_aliases
-
-command -v 'menubar' 2>/dev/null 1>&2 || alias menubar="$RELPATH/bin/menubar"
-
-WIFI_PORT=$(networksetup -listallhardwareports | awk '/Hardware Port: Wi-Fi/{getline; print $2}')
-WIFI=$([[ -n $WIFI_PORT ]] && ipconfig getsummary "$WIFI_PORT" | awk -F': ' '/ SSID : / {print $2}')
-
-### Depending on click type, show wifi popup or deactivate wifi 
+# Left click opens the settings pane, any other click toggles Wi-Fi. macOS 27
+# draws the menu bar in one window, so the native menu cannot be clicked by name.
 
 if [[ $BUTTON == "left" ]]; then
-  menubar -s "Control Center,WiFi"
+  open "x-apple.systempreferences:com.apple.wifi-settings-extension"
+  exit
+fi
+
+WIFI_PORT=$(networksetup -listallhardwareports | awk '/Hardware Port: Wi-Fi/{getline; print $2}')
+if [[ $(networksetup -getairportpower "$WIFI_PORT") == *": On" ]]; then
+  networksetup -setairportpower "$WIFI_PORT" off
 else
-  if [[ $WIFI != "" ]]; then
-    sudo ifconfig $WIFI_PORT down
-  else
-    sudo ifconfig $WIFI_PORT up
-  fi
+  networksetup -setairportpower "$WIFI_PORT" on
 fi

@@ -62,11 +62,12 @@ usage_replay() { # $@ = the cache keys that make up one mode's display
 # Prints the last good result while it is under 4 min old (the items poll every
 # 5 min, so menu opens and mode flips never fetch), and for 5 min after a failed
 # fetch (the Claude endpoint answers 429 for ~250s; retrying only extends it).
-# A failure prints the last good result, never nothing while one exists.
+# A failure prints the last good result, until that is older than the 5-hour window.
 usage_fetch() {
 	local dir=${USAGE_MODE_FILE%/*} key=$1 out
 	shift
 	local good="$dir/fetch_${key}" backoff="$dir/fetch_${key}.backoff"
+	find "$good" -mtime +5h -delete 2>/dev/null
 	if [[ -n $(find "$good" -mtime -240s 2>/dev/null) || -n $(find "$backoff" -mtime -300s 2>/dev/null) ]]; then
 		cat "$good" 2>/dev/null
 	elif out=$("$@") && [[ -n $out ]]; then

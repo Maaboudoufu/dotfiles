@@ -31,8 +31,9 @@ fi
 # only place a genuine duplicate could arise, and that path already works
 # via the reload-time invocation itself. `pgrep -f` against the full command
 # line finds every real instance (including this one, excluded via $$)
-# regardless of process name, which `pgrep sh` fundamentally cannot.
-pids=($(pgrep -f "$0" | grep -v "^$$\$"))
+# regardless of process name, which `pgrep sh` fundamentally cannot. Anchored to
+# the interpreter: a bare "$0" also matched, and killed, an editor with this file open.
+pids=($(pgrep -f "^/bin/bash $0 " | grep -v "^$$\$"))
 
 if [[ -n "$pids" ]]; then
 	children=($(for p in "${pids[@]}"; do pgrep -P "$p"; done))
@@ -66,10 +67,13 @@ media-control stream --no-diff 2>/dev/null | grep --line-buffered 'data' | while
 
 	### Parse every field of this line in one jq call instead of nine separate
 	### echo|jq forks (each field re-parsed $line fresh) — same values, 1 fork/line.
-	IFS=$'\t' read -r payload_empty artworkData currentPID playing title artist album < <(
-		jq -r '[(.payload=={}), (.payload.artworkData//"null"), (.payload.processIdentifier//"null"),
-		        (.payload.playing//"null"), (.payload.title//"null"), (.payload.artist//"null"),
-		        (.payload.album//"null")] | @tsv' <<<"$line"
+	### Not `//"null"` for playing: jq's // also replaces false, which hid every pause.
+	### Joined with the unit separator, because @tsv doubles the backslashes in titles.
+	IFS=$'\x1f' read -r payload_empty artworkData currentPID playing title artist album < <(
+		jq -r 'def s: if . == null then "null" else tostring | gsub("[\n\r]"; " ") end;
+			.payload | [(. == {}), (.artworkData | s), (.processIdentifier | s), (.playing | s),
+			            (.title | s), (.artist // "" | s), (.album // "" | s)]
+			| map(tostring) | join("\u001f")' <<<"$line"
 	)
 
 	if ! {
@@ -150,11 +154,16 @@ media-control stream --no-diff 2>/dev/null | grep --line-buffered 'data' | while
 
 			subtitle_label="$artist"
 			if [[ -n "$album" ]]; then
-				subtitle_label+=" • $album"
+				subtitle_label+="${artist:+ • }$album"
 			fi
 
-			sketchybar --set $NAME.title label="$title_label" \
-				--set $NAME.subtitle label="$subtitle_label"
+			# Japanese, Chinese and Korean letters are about twice as wide, and a label
+			# wider than its box is cut off at the start and never scrolls.
+			title_max=17 subtitle_max=17
+			LC_ALL=C grep -q $'[\xe3-\xed]' <<<"$title_label" && title_max=9
+			LC_ALL=C grep -q $'[\xe3-\xed]' <<<"$subtitle_label" && subtitle_max=9
+			sketchybar --set $NAME.title label.max_chars=$title_max label="$title_label" \
+				--set $NAME.subtitle label.max_chars=$subtitle_max label="$subtitle_label"
 		fi
 
 		### Set Playing state indicator
@@ -196,7 +205,8 @@ media-control stream --no-diff 2>/dev/null | grep --line-buffered 'data' | while
 			lastAppPID=$currentPID
 		fi
 
-		sketchybar --set $NAME drawing=on \
+		# Unless collision.sh is hiding music for an open menu; it redraws it afterwards.
+		[[ -e ${TMPDIR}sketchybar/music_shrink.first ]] || sketchybar --set $NAME drawing=on \
 			--set $NAME.title drawing=on \
 			--set $NAME.subtitle drawing=on
 
@@ -205,6 +215,8 @@ media-control stream --no-diff 2>/dev/null | grep --line-buffered 'data' | while
 
 		sendLog "Media not playing $(if [[ -n $lastAppPID ]]; then echo "(media process: $lastAppPID)"; fi)" "debug"
 
+		# Forget any hide by collision.sh, or closing the menu would bring the old track back.
+		rm -rf "${TMPDIR}sketchybar/music_shrink" "${TMPDIR}sketchybar/music_shrink.first"
 		sketchybar --set $NAME drawing=off \
 			--set $NAME.title drawing=off \
 			--set $NAME.subtitle drawing=off

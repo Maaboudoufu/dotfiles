@@ -34,16 +34,15 @@ fi
 ## Fallback defaults if variables unset
 : "${NOTCH_WIDTH:=180}"                                      # <int>
 : "${MUSIC_INFO_WIDTH:=80}"                                  # <int>
-: "${GITHUB_TOKEN:="$HOME/.github_token"}"                   # <path> (see WIFI_UNREDACTOR re: ~)
+: "${GITHUB_TOKEN_FILE:="$HOME/.github_token"}"              # <path> (see WIFI_UNREDACTOR re: ~)
 : "${WIFI_UNREDACTOR:="$HOME/Applications/wifi-unredactor.app"}" # <path>
 # $HOME, not ~: a tilde inside double quotes stays literal, so the -e test in
 # plugins/wifi/script.sh could never find the app even once it was installed.
 : "${BAR_LOOK:="plain"}"                                     # <"plain"|"compact">
 : "${HIDE_EMPTY_SPACES:="false"}"                            # <true|false> / Is not really used here but rather in the scripts.sh
 
-[ ${#MENU_CONTROLS[@]} -eq 0 ] && MENU_CONTROLS=(
-	"Control__Center,Bluetooth"
-)
+# Optional aliases of native menu bar items, e.g. MENU_CONTROLS=("Some__App,Item-0").
+# Empty by default: macOS 27 draws Apple's own items in one window, so they cannot be aliased.
 
 ## WM detect if not already defined
 if [ -z "$WINDOW_MANAGER" ] && command -v aerospace >/dev/null; then

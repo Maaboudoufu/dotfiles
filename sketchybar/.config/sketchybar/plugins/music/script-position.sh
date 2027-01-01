@@ -20,13 +20,16 @@ sleep 0.3
 # Rightmost visible left-side item. front_app alone isn't enough: its script
 # hides the chip (origin -9999) once spaces reach the notch, which read as
 # "nothing there" and bounced music back onto the spaces, in a loop.
+# Only the first display counts: positions are global, so anything on a monitor
+# to its right would always look like it reaches the notch.
 read -r screen_w app_right < <(
 	{ sketchybar --query displays; for i in spaces separator front_app; do sketchybar --query $i; done; } | jq -rs '
-		[.[0][0].frame.w,
-		 ([.[1:][] | .bounding_rects[]? | select(.origin[0] >= 0) | .origin[0] + .size[0]] | max // 0)] | @tsv'
+		.[0][0] as $d | [($d.frame.w // 0),
+		 ([.[1:][] | .bounding_rects["display-\($d["arrangement-id"])"]? // empty
+		   | select(.origin[0] >= $d.frame.x) | .origin[0] + .size[0] - $d.frame.x] | max // 0)] | @tsv'
 )
 # `--query displays` can come back empty mid-reload; leave music where it is.
-[ -n "$screen_w" ] || exit 0
+[ "${screen_w%.*}" -gt 0 ] 2>/dev/null || exit 0
 # music's q footprint: artwork (~square, + its 8px padding_right) + text + 8px gap
 q_left=$(((${screen_w%.*} - NOTCH_WIDTH) / 2 - ARTWORK_HEIGHT - 8 - INFO_WIDTH - 8))
 

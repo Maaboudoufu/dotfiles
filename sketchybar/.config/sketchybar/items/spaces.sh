@@ -77,7 +77,7 @@ case "$WINDOW_MANAGER" in
 	# Retry briefly so a transient startup race does not leave the bar with no
 	# workspace items until the next manual reload.
 	SPACES=()
-	for _ in {1..5}; do
+	for _ in {1..25}; do
 		SPACES=($(aerospace list-workspaces --all 2>/dev/null))
 		[ ${#SPACES[@]} -gt 0 ] && break
 		sleep 0.2

@@ -61,8 +61,9 @@ menu_set() {
 		# pill ~30px sideways after it popped in. One call = final layout in one frame.
 		sketchybar "${set_args[@]}" \
 			--set $NAME icon="|" icon.font="$FONT:Bold:16.0" icon.y_offset=2 \
-			icon.padding_left=0 icon.padding_right=0 \
-			--trigger more-menu-update
+			icon.padding_left=0 icon.padding_right=0
+		# Separate call: in the same one, the trigger runs while the items still count as hidden.
+		sketchybar --trigger more-menu-update
 		music_overlaps "${menuitems[@]//__/ }" &&
 			music_shrink_for_notch more-menu "$NOTCH_WIDTH" "$BAR_HEIGHT"
 	else

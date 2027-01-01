@@ -2,25 +2,10 @@
 export RELPATH=$(dirname $0)/../..
 source $RELPATH/lib/log_handler.sh
 
+# Set without reading the state first: enter and exit run as separate processes, and
+# on a quick pass the exit could read "off" before the enter had written "on".
 setscroll() {
-  STATE="$(sketchybar --query "music.title" | sed 's/\\n//g; s/\\\$//g; s/\\ //g' | jq -r '.geometry.scroll_texts')"
-	
-  
-	case "$1" in
-  "on")
-    target="off"
-    ;;
-  "off")
-    target="on"
-    ;;
-  esac
-
-  if [[ "$STATE" == "$target" ]]; then
-		sendLog "Toggled scroll for media title to $1" "vomit"
-    sketchybar --set "music.title" scroll_texts=$1
-    sketchybar --set "music.subtitle" scroll_texts=$1
-  fi
-
+  sketchybar --set music.title scroll_texts=$1 --set music.subtitle scroll_texts=$1
 }
 
 ### Only scroll text on mouse hover for better performances

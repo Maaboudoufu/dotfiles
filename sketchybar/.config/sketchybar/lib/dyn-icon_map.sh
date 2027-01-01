@@ -9,7 +9,7 @@ function __icon_map() {
    "Acrobat")
         icon_result=":acrobat:"
         ;;
-   "Activity Monitor" | "Aktivitätsanzeige" | "Монітор активності" | "Монитор активности")
+   "Activity Monitor" | "アクティビティモニタ" | "Aktivitätsanzeige" | "Монітор активності" | "Монитор активности")
         icon_result=":activity_monitor:"
         ;;
    "aw-tauri")
@@ -222,7 +222,7 @@ function __icon_map() {
    "BusyCal")
         icon_result=":busycal:"
         ;;
-   "Calculator" | "Calculette" | "Rechner" | "Калькулятор")
+   "Calculator" | "計算機" | "Calculette" | "Rechner" | "Калькулятор")
         icon_result=":calculator:"
         ;;
    "Calendar" | "日历" | "Fantastical" | "Cron" | "Amie" | "Calendrier" | "カレンダー" | "Notion Calendar" | "Kalender" | "Календар" | "Календарь")
@@ -384,7 +384,7 @@ function __icon_map() {
    "Dia")
         icon_result=":dia:"
         ;;
-   "Dictionary")
+   "Dictionary" | "辞書")
         icon_result=":dictionary:"
         ;;
    "DingTalk" | "钉钉" | "阿里钉")
@@ -1104,7 +1104,7 @@ function __icon_map() {
    "Phone")
         icon_result=":phone:"
         ;;
-   "Photos" | "Fotos" | "Фото")
+   "Photos" | "写真" | "Fotos" | "Фото")
         icon_result=":photos:"
         ;;
    "Adobe Photoshop"*)
@@ -1569,7 +1569,7 @@ function __icon_map() {
    "Wave")
         icon_result=":waveterm:"
         ;;
-   "Weather" | "Wetter" | "Погода")
+   "Weather" | "天気" | "Wetter" | "Погода")
         icon_result=":weather:"
         ;;
    "WebStorm")

@@ -29,6 +29,7 @@ front_app=(
   padding_left=5
   label.color=$TEXT
   associated_display=active
+  updates=on # the script hides the chip itself, and must still hear app switches then
 )
 
 ## Item addition

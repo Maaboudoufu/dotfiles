@@ -40,7 +40,8 @@ MUSIC_SHRINK_MARKER="${MUSIC_SHRINK_DIR}.first"
 # (already drawn) items. Lets a consumer reveal itself first and hide music
 # only on a real overlap, instead of always.
 music_overlaps() {
-  { sketchybar --query music.title; for i in "$@"; do sketchybar --query "$i"; done; } 2>/dev/null | jq -se '
+  # sketchybar does not escape label text in --query, so a " in a title breaks the JSON: drop the texts.
+  { sketchybar --query music.title; for i in "$@"; do sketchybar --query "$i"; done; } 2>/dev/null | sed '/"value": /d' | jq -se '
     (.[0].bounding_rects | to_entries[0].value | .origin[0] + .size[0]) as $end
     | [.[1:][] | select(.geometry.drawing == "on") | .bounding_rects[]? | .origin[0] | select(. >= 0)]
     | (min // 1e9) < $end + 4' >/dev/null

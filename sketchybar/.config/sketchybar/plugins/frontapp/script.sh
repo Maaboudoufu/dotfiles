@@ -20,7 +20,8 @@ if [[ -z $NOTCH_LEFT ]]; then
 fi
 
 # ${r:-0}: --query can come back empty mid-reload; without it (( > NOTCH_LEFT )) is a syntax error.
-right_edge() { local r; r=$(sketchybar --query $NAME 2>/dev/null | jq '[.bounding_rects[]? | .origin[0] + .size[0]] | max // 0 | floor' 2>/dev/null); echo "${r:-0}"; }
+# Positions are global, so a chip on a display right of the notched one is never "over the notch".
+right_edge() { local r; r=$(sketchybar --query $NAME 2>/dev/null | jq --argjson w "$((NOTCH_LEFT * 2 + 186))" '[.bounding_rects[]? | select(.origin[0] < $w) | .origin[0] + .size[0]] | max // 0 | floor' 2>/dev/null); echo "${r:-0}"; }
 
 ### Set Name and icon of frontapp to currently used app
 

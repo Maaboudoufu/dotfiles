@@ -14,7 +14,7 @@ calendar=(
   label.width=65
   label.align=center
   label.padding_right=0
-  update_freq=0 # script.sh is a long-running loop; see there
+  update_freq=60 # replaces the loop in script.sh every minute; see there
   script="$SCRIPT_CALENDAR"
 )
 
